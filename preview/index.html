@@ -136,6 +136,9 @@
   .det{font-size:14px;color:#1c2430;margin-top:5px;line-height:1.35}
   .chips{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
   .chip{font-size:13px;font-weight:600;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;border-radius:999px;padding:5px 11px}
+  .chip.claimedChip{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
+  .card.isClaimed{opacity:.62}
+  .claimBtn{display:block;text-align:center;margin-top:9px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(60,99,73,.28)}
   .dirphoto{width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin-top:10px}
   .photoWrap{position:relative;border-radius:16px;overflow:hidden;margin-top:10px}
   .photoWrap .dirphoto{margin-top:0;border-radius:0;display:block}
@@ -314,6 +317,7 @@
       <button class="nhLink" data-go="schools"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.6 6.9 4.2 4 4.6v13.2c2.9-.4 6 0 8 1.6 2-1.6 5.1-2 8-1.6V4.6c-2.9-.4-6 0-8 1.6Z"/><path d="M12 6.2v13.2"/></svg></span><span class="nhLt"><span class="nhT">Schools</span></span><span class="nhChev">›</span></button>
     <div class="sect sectToggle bigToggle"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></span>Trash &amp; Bulk Pickup<span class="sectArrow">▸</span></div>
     <div class="sectBody" style="display:none"><div id="nhTrash"><div class="msg">Loading...</div></div></div>
+    <a class="nhLink" style="text-decoration:none;color:inherit" href="https://docs.google.com/forms/d/e/1FAIpQLSd-FqIYRA5Fj0SfRKkybGv2w3xid_J6_Z6oGZopPkJ-9VbtFA/viewform" target="_blank" rel="noopener"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.3 2.2h4.6c.2-.9.6-1.6 1.3-2.2A6 6 0 0 0 12 3Z"/><path d="M9.8 19h4.4M10.6 21.5h2.8"/></svg></span><span class="nhLt"><span class="nhT">Suggest an Improvement</span></span><span class="nhChev">\u203a</span></a>
     
   </div>
 
@@ -360,7 +364,7 @@
 
   <!-- FOR SALE / LEND & BORROW / HELP WANTED (one page) -->
   <div class="screen" id="screen-market">
-    <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1ECCHKRI5vvUDX7D9-kUEzvJzQQ_SZdrt&sz=w1100" alt="Neighbors selling and helping out"><div class="heroBody"><div class="det">For sale, free stuff, and hiring... all in one place. Message the seller or poster on Facebook Messenger to arrange the details.</div></div></div>
+    <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1ECCHKRI5vvUDX7D9-kUEzvJzQQ_SZdrt&sz=w1100" alt="Neighbors selling and helping out"><div class="heroBody"><div class="det">For sale, free stuff, and hiring... all in one place. Message the seller or poster on Facebook Messenger to arrange the details. Posts stay up for 30 days \u2014 tap Renew on your post to keep it up another 30.</div></div></div>
     <a class="mkLink" href="https://docs.google.com/forms/d/e/1FAIpQLSdGp5aSaLreOirlwBkD4QU04AB9WOVqjsIvtd99qgT56qMTSA/viewform" target="_blank" rel="noopener"><span class="mkIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5H11l9.5 9.5-7.5 7.5L3.5 11V3.5Z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="mkT">For Sale <span class="paren">(tap to list yours)</span></span><span class="mkChev">›</span></a>
     <div id="saleList"><div class="msg">Loading...</div></div>
     <a class="mkLink" href="https://docs.google.com/forms/d/e/1FAIpQLScd-Iu57D5WekRZRmRfkmeWDk1Eio9EizM0MmUaB_Li1a3P9w/viewform" target="_blank" rel="noopener"><span class="mkIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="4"/><path d="M5.5 14.5v4A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5v-4M12 10.5V20M12 10.5H7.2A2.35 2.35 0 1 1 9.55 8.15C9.55 9.45 10.6 10.5 12 10.5ZM12 10.5h4.8a2.35 2.35 0 1 0-2.35-2.35C14.45 9.45 13.4 10.5 12 10.5Z"/></svg></span><span class="mkT">Free <span class="paren">(tap to add yours)</span></span><span class="mkChev">›</span></a>
@@ -1279,7 +1283,7 @@ var loadHelpWanted = once(function(){
       return '<div class="card"><div class="ttl">' + esc(r[1]) + '</div>' +
         (r[0] ? '<div class="chips"><span class="chip">📅 ' + esc(r[0]) + '</span></div>' : '') +
         (r[2] ? '<div class="det">' + esc(r[2]) + '</div>' : '') +
-        (r[3] && /^https?:/i.test(r[3]) ? '<div class="sub">💬 <a class="weblink" href="' + esc(r[3]) + '" target="_blank" rel="noopener">See the Facebook post</a></div>' : '') + '</div>';
+        (r[3] && /^https?:/i.test(r[3]) ? '<div class="sub">💬 <a class="weblink" href="' + esc(r[3]) + '" target="_blank" rel="noopener">See the Facebook post</a></div>' : '')  + renewBtn("help", r[1], r[0]) + '</div>';
     }).join("");
   }).catch(function(){ errBox(document.getElementById("hwList"), "help wanted"); });
 });
@@ -1356,8 +1360,14 @@ var loadWinners = once(function(){
 });
 
 /* ---------- Lend & Borrow ---------- */
+var RETURN_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScqfcB8T8a12mk8wnuYBc-0DMlWkgnknEMr8HdmC6s_q16RrQ/viewform?usp=pp_url&entry.1636992535=";
+function returnLink(kind, r){ return RETURN_FORM_URL + encodeURIComponent(kind + "::" + (r[0] || "") + "::" + (r[2] || "")); }
+function returnBtn(kind, r){ return '<a class="claimBtn" href="' + returnLink(kind, r) + '" target="_blank" rel="noopener">Mark returned</a>'; }
+var RENEW_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScmtq2vb60v-KJctt0TjR9bGzX7inspU5SCdB9X6bMmYjeqEQ/viewform?usp=pp_url&entry.1881145030=";
+function renewLink(kind, a, b){ return RENEW_FORM_URL + encodeURIComponent(kind + "::" + (a || "") + "::" + (b || "")); }
+function renewBtn(kind, a, b){ return '<a class="claimBtn" href="' + renewLink(kind, a, b) + '" target="_blank" rel="noopener">Renew this post</a>'; }
 function lendCards(rows, kind){
-  var real = rows.filter(function(r){ return r[0] && !/^nothing here yet/i.test(r[0]); });
+  var real = rows.filter(function(r){ return r[0] && !/^nothing here yet/i.test(r[0]) && (r[6] || "") !== "Returned"; });
   if (!real.length) return '';
   return real.map(function(r){
     var chips = "";
@@ -1370,7 +1380,7 @@ function lendCards(rows, kind){
       (kind === "free" && r[1] ? '<div class="sub">📍 ' + esc(r[1]) + '</div>' : '') +
       (who ? '<div class="sub">👤 ' + esc(who) + '</div>' : '') +
       (r[4] ? '<div class="sub">📞 ' + esc(r[4]) + '</div>' : '') +
-      (r[5] ? '<div class="det">' + esc(r[5]) + '</div>' : '') + '</div>';
+      (r[5] ? '<div class="det">' + esc(r[5]) + '</div>' : '') + (kind === "free" ? renewBtn("free", r[0], r[2]) : (kind === "lend" || kind === "borrow") ? renewBtn(kind, r[0], r[2]) + returnBtn(kind, r) : '') + '</div>';
   }).join("");
 }
 var SALE_PHOTOS = {
@@ -1402,7 +1412,7 @@ var loadForSale = once(function(){
         (r[1] ? ' <span class="chip">' + esc(r[1]) + '</span>' : '') + '</div>' +
         '<div class="sub">' + esc(r[3] || "") + (r[4] ? ' · Lot ' + esc(r[4]) : '') + '</div>' +
         (r[5] ? '<div class="det">📞 ' + esc(r[5]) + '</div>' : '') +
-        (r[6] ? '<div class="det">' + esc(r[6]) + '</div>' : '') + '</div>';
+        (r[6] ? '<div class="det">' + esc(r[6]) + '</div>' : '')  + renewBtn("sale", r[0], r[3]) + '</div>';
     }).join("");
     document.querySelectorAll("#saleList .car").forEach(function(car){
       car.addEventListener("scroll", function(){
@@ -1415,46 +1425,52 @@ var loadForSale = once(function(){
   }).catch(function(){ errBox(document.getElementById("saleList"), "for sale listings"); });
 });
 
+var CLAIM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScDeHV9tIuP-6HqC_g15YJm97rGjawNmZA7GgSoYVEtTI-rPQ/viewform?usp=pp_url&entry.700418188=";
+function claimLink(kind, r){ return CLAIM_FORM_URL + encodeURIComponent(kind + "::" + (r[0] || "") + "::" + (r[5] || "")); }
+function claimBtn(kind, r){ return '<a class="claimBtn" href="' + claimLink(kind, r) + '" target="_blank" rel="noopener">Claim this post</a>'; }
+function isClaimed(r){ return (r[9] || "") === "Claimed"; }
+function claimChip(r){ return isClaimed(r) ? ' <span class="chip claimedChip">\u2713 Claimed</span>' : (r[9] ? ' <span class="chip">' + esc(r[9]) + '</span>' : ''); }
+function claimGone(r, ci){ if(!isClaimed(r) || !r[ci]) return false; var t = new Date(String(r[ci]).replace(" ", "T")); return !isNaN(t) && (Date.now() - t.getTime() > 24*3600*1000); }
 function petCard(r){
-  return '<div class="card"><div class="ttl">🐾 ' + esc(r[0] || "") + '</div>' +
+  return '<div class="card' + (isClaimed(r) ? ' isClaimed' : '') + '"><div class="ttl">🐾 ' + esc(r[0] || "") + '</div>' +
     '<div style="margin:5px 0"><span class="chip">' + esc(r[1] || "") + '</span> <span class="chip blue">Pet</span>' +
-    (r[9] ? ' <span class="chip">' + esc(r[9]) + '</span>' : '') + '</div>' +
+    claimChip(r) + '</div>' +
     (r[2] ? '<div class="det">' + esc(r[2]) + '</div>' : '') +
     '<div class="sub">📍 ' + esc(r[3] || "") + (r[4] ? ' · ' + esc(r[4]) : '') + '</div>' +
     '<div class="sub">' + esc(r[5] || "") + (r[6] ? ' · Lot ' + esc(r[6]) : '') + '</div>' +
     (r[7] ? '<div class="det">💬 ' + esc(r[7]) + '</div>' : '') +
-    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '') + '</div>';
+    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '')  + (isClaimed(r) ? '' : claimBtn("pet", r)) + '</div>';
 }
 function pkgCard(r){
-  return '<div class="card"><div class="ttl">📦 ' + esc(r[0] || "") + '</div>' +
+  return '<div class="card' + (isClaimed(r) ? ' isClaimed' : '') + '"><div class="ttl">📦 ' + esc(r[0] || "") + '</div>' +
     '<div style="margin:5px 0"><span class="chip">' + esc(r[1] || "") + '</span> <span class="chip blue">Package</span>' +
-    (r[9] ? ' <span class="chip">' + esc(r[9]) + '</span>' : '') + '</div>' +
+    claimChip(r) + '</div>' +
     (r[2] ? '<div class="det">' + esc(r[2]) + '</div>' : '') +
     '<div class="sub">📍 ' + esc(r[3] || "") + (r[4] ? ' · ' + esc(r[4]) : '') + '</div>' +
     '<div class="sub">' + esc(r[5] || "") + (r[6] ? ' · Lot ' + esc(r[6]) : '') + '</div>' +
     (r[7] ? '<div class="det">💬 ' + esc(r[7]) + '</div>' : '') +
-    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '') + '</div>';
+    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '')  + (isClaimed(r) ? '' : claimBtn("pkg", r)) + '</div>';
 }
 function itemCard(r){
-  return '<div class="card"><div class="ttl">🔍 ' + esc(r[0] || "") + '</div>' +
+  return '<div class="card' + (isClaimed(r) ? ' isClaimed' : '') + '"><div class="ttl">🔍 ' + esc(r[0] || "") + '</div>' +
     '<div style="margin:5px 0"><span class="chip">' + esc(r[1] || "") + '</span> <span class="chip blue">Item</span>' +
-    (r[9] ? ' <span class="chip">' + esc(r[9]) + '</span>' : '') + '</div>' +
+    claimChip(r) + '</div>' +
     (r[10] ? '<div style="display:flex;gap:6px;margin:6px 0">' + r[10].split(',').map(function(id){ return '<img src="https://drive.google.com/thumbnail?id=' + esc(id.trim()) + '&sz=w600" style="width:48%;border-radius:10px" alt="Photo of the item">'; }).join("") + '</div>' : '') +
     (r[2] ? '<div class="det">' + esc(r[2]) + '</div>' : '') +
     '<div class="sub">📍 ' + esc(r[3] || "") + (r[4] ? ' · ' + esc(r[4]) : '') + '</div>' +
     '<div class="sub">' + esc(r[5] || "") + (r[6] ? ' · Lot ' + esc(r[6]) : '') + '</div>' +
     (r[7] ? '<div class="det">💬 ' + esc(r[7]) + '</div>' : '') +
-    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '') + '</div>';
+    (r[8] ? '<div class="det">' + esc(r[8]) + '</div>' : '')  + (isClaimed(r) ? '' : claimBtn("item", r)) + '</div>';
 }
 var loadLostFoundAll = once(function(){
   var box = document.getElementById("lfList");
   Promise.all([
-    fetchSheet("Lost & Found Pets", "A5:J80"),
-    fetchSheet("Lost & Found Packages", "A5:J80"),
-    fetchSheet("Lost & Found Items", "A5:K80")
+    fetchSheet("Lost & Found Pets", "A5:K80"),
+    fetchSheet("Lost & Found Packages", "A5:K80"),
+    fetchSheet("Lost & Found Items", "A5:L80")
   ]).then(function(res){
-    var real = function(rows){ return rows.filter(function(r){ return r[0] && !/no lost or found/i.test(r[0]); }); };
-    var html = real(res[0]).map(petCard).join("") + real(res[1]).map(pkgCard).join("") + real(res[2]).map(itemCard).join("");
+    var real = function(rows, ci){ return rows.filter(function(r){ return r[0] && !/no lost or found/i.test(r[0]) && !claimGone(r, ci); }); };
+    var html = real(res[0], 10).map(petCard).join("") + real(res[1], 10).map(pkgCard).join("") + real(res[2], 11).map(itemCard).join("");
     box.innerHTML = html || '<div class="msg">Nothing lost or found right now.</div>';
   }).catch(function(){ errBox(box, "lost and found posts"); });
 });
