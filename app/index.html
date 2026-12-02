@@ -270,6 +270,29 @@
   #screen-hangout .btn .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
   #screen-hangout .btn .t{font-size:16px;font-weight:700;line-height:1.2}
   #screen-hangout .btn .chev{margin-left:auto;color:#B6C2D2;font-size:24px;font-weight:400;flex:0 0 auto}
+  #screen-hgpath .ppPick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid transparent;border-radius:8px;padding:9px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);cursor:pointer;font-family:inherit;color:#1c2430}
+  #screen-hgpath .ppPick.on{border-color:#3C6349;background:linear-gradient(180deg,#EDF4ED,#DCE9DE)}
+  #screen-hgpath .ppPickTx{display:flex;flex-direction:column;gap:1px;min-width:0}
+  #screen-hgpath .ppPickT{font-size:16px;font-weight:700;color:#1c2430;line-height:1.2}
+  #screen-hgpath .ppPickD{font-size:13px;font-weight:400;color:#5A6B84;line-height:1.3}
+  #screen-hgpath .ppBarWrap{height:12px;border-radius:999px;background:#E7E0CC;margin-top:9px;overflow:hidden}
+  #screen-hgpath .ppBar{height:100%;border-radius:999px;background:linear-gradient(90deg,#4F7D5C,#2E5339);transition:width .25s ease}
+  #screen-hgpath .ppStep{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:8px;padding:11px 12px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px rgba(16,24,40,.06)}
+  #screen-hgpath .ppStep.isDone{opacity:.62}
+  #screen-hgpath .ppChk{flex:0 0 auto;padding-top:1px}
+  #screen-hgpath .ppChk input{width:24px;height:24px;margin:0;accent-color:#3C6349}
+  #screen-hgpath .ppMain{flex:1 1 auto;min-width:0}
+  #screen-hgpath .ppT{font-size:15px;font-weight:600;line-height:1.3;color:#1c2430}
+  #screen-hgpath .ppStep.isDone .ppT{text-decoration:line-through}
+  #screen-hgpath .ppFields{display:flex;gap:8px;margin-top:8px}
+  #screen-hgpath .ppIn{box-sizing:border-box;padding:9px 10px;font-size:15px;font-family:inherit;border:1.5px solid #C9CFC2;border-radius:10px;background:#FBFBF8;color:#1c2430}
+  #screen-hgpath .ppDate{flex:0 0 148px;max-width:45%}
+  #screen-hgpath .ppNote{flex:1 1 auto;min-width:0}
+  #screen-hgpath .ppTitle{width:100%;font-weight:600}
+  #screen-hgpath .ppDel{flex:0 0 auto;border:0;background:none;color:#B6C2D2;font-size:24px;line-height:1;cursor:pointer;padding:0 2px;font-family:inherit}
+  #screen-hgpath .ppAdd{border:0;width:100%;cursor:pointer;font-family:inherit}
+  #screen-hgpath .ppReset{display:block;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1.5px solid #C9CFC2;background:#fff;color:#5A6B84;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+  #screen-hgpath .ppReset.armed{border-color:#B3261E;color:#B3261E;background:#FDF0EF}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -413,6 +436,7 @@
       <button class="btn" data-go="hgstores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 8h12.4l-1.1 12.2H6.9L5.8 8Z"/><path d="M9 10.2V6.8a3 3 0 0 1 6 0v3.4"/></svg></span><span class="tx"><span class="t">Jobs at Local Stores</span></span><span class="chev">›</span></button>
       <button class="btn" data-go="hgrules"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.8h7.2L18 7.6v12.6H7Z"/><path d="M14 3.8v4h4M9.8 12h5.4M9.8 15.4h5.4"/></svg></span><span class="tx"><span class="t">NC Teen Work Rules</span></span><span class="chev">›</span></button>
       <button class="btn" data-go="hgdrive"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M9.8 13.4 5 15.5M14.2 13.4 19 15.5M12 9.6V4.2"/></svg></span><span class="tx"><span class="t">Driver's Ed &amp; Your License</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgpath"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4"/><path d="M12 5h7.2L20.5 7 19.2 9H12"/><path d="M12 11H4.8L3.5 13l1.3 2H12"/></svg></span><span class="tx"><span class="t">Path Planner</span></span><span class="chev">›</span></button>
     </div>
 
     <div class="foot">New things to do land every week — check back.</div>
@@ -505,7 +529,39 @@
     
   </div>
 
-<div class="screen" id="screen-services">
+  <!-- PATH PLANNER -->
+  <div class="screen" id="screen-hgpath">
+    <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1hsVUjQIoW8b-839VH1bMsCRRZ8TRhwla&sz=w1100" alt="A teen at a fork in the path, deciding what's next"><div class="heroBody"><div class="det" style="margin-top:0">College, a trade, or a gap year — pick a path and this turns it into a step-by-step plan you can check off, put dates on, and make your own. Add your own steps, swap in your schools or programs, and watch the progress bar move.</div><div class="det"><b>Private by design:</b> your plan lives only on this phone. It's not posted anywhere, there's no account, and nobody else can see it. One honest warning: if you switch phones or clear your browser data, the plan is gone — so keep the big dates written down somewhere else too.</div></div></div>
+
+    <div class="sect">Pick Your Path</div>
+    <button class="ppPick" id="ppPick-college" onclick="ppPick('college')"><span class="hgIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 22 9.5 12 14 2 9.5Z"/><path d="M6.5 11.5v4.2c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.2"/><path d="M22 9.5V15"/></svg></span><span class="ppPickTx"><span class="ppPickT">College Path</span><span class="ppPickD" id="ppPickD-college">Four-year degree — applications, deadlines, financial aid</span></span><span class="hgChev">›</span></button>
+    <button class="ppPick" id="ppPick-trade" onclick="ppPick('trade')"><span class="hgIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5v-2.2A7 7 0 0 1 10 7.6V5h4v2.6a7 7 0 0 1 5 6.7v2.2"/><path d="M3 16.5h18v2.5H3z"/></svg></span><span class="ppPickTx"><span class="ppPickT">Trade School / Certificate / Licensing Path</span><span class="ppPickD" id="ppPickD-trade">Hands-on training, a certificate or license, then work</span></span><span class="hgChev">›</span></button>
+    <button class="ppPick" id="ppPick-gap" onclick="ppPick('gap')"><span class="hgIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6Z"/></svg></span><span class="ppPickTx"><span class="ppPickT">Gap Year Path</span><span class="ppPickD" id="ppPickD-gap">Work, save, and build skills — with a set next step</span></span><span class="hgChev">›</span></button>
+
+    <div id="ppPlan"></div>
+
+    <div class="card" id="ppInfo-college" style="display:none"><div class="ttl">Schools close to home</div>
+      <div class="det"><b>Rowan-Cabarrus Community College</b> — our local community college. Its main campus (North Campus) is right here in Salisbury, with more campuses in Concord and Kannapolis. Earn a degree there, or start there and transfer. rccc.edu</div>
+      <div class="det"><b>Catawba College</b> — a private liberal arts college right here in Salisbury. catawba.edu</div>
+      <div class="det"><b>Livingstone College</b> — a private historically Black college (HBCU) here in Salisbury. livingstone.edu</div>
+      <div class="det"><b>UNC Charlotte</b> — the Charlotte region's big public research university, in Charlotte. charlotte.edu</div>
+      <div class="det">Campus visit days, application deadlines, and costs change every year — each school's admissions page has the current ones.</div>
+      <div class="sub">Local facts checked Dec 1, 2026.</div></div>
+
+    <div class="card" id="ppInfo-trade" style="display:none"><div class="ttl">Training close to home</div>
+      <div class="det"><b>Rowan-Cabarrus Community College</b> runs hands-on trade programs — HVAC, electrical systems, welding, automotive, cosmetology, and more — in Salisbury, Concord, and Kannapolis, with degrees, diplomas, and certificates. rccc.edu</div>
+      <div class="det"><b>ApprenticeshipNC</b> is North Carolina's registered apprenticeship system, run through the community colleges. An apprentice is a paid employee from day one — learning on the job with an employer, plus classroom instruction — and you can start as early as age 16.</div>
+      <div class="det"><b>Licenses:</b> North Carolina licenses many trades at the state level. Electricians, plumbers, and HVAC contractors work under state licensing boards, and cosmetologists must finish 1,500 hours at an approved school and pass the state board exams. Whatever trade you pick, check its license steps first, so your training counts toward it.</div>
+      <div class="sub">Local facts checked Dec 1, 2026.</div></div>
+
+    <div class="card" id="ppInfo-gap" style="display:none"><div class="ttl">Make the year count</div>
+      <div class="det">A gap year works when it's a plan, not a pause. The three anchors: a job with real hours, a savings target with an actual number on it, and a next step with a date on it — college, trade school, or full-time work.</div>
+      <div class="det">Not sure what the next step is yet? That's what the year is for: work, save, try things — and keep the check-in step on your plan every 3 months so the year doesn't drift.</div></div>
+
+    <div class="foot">The Path Planner is a planning tool only — no sign-ups, no accounts, and nothing you type here ever leaves this phone.</div>
+  </div>
+
+  <div class="screen" id="screen-services">
     <img class="banner" src="https://drive.google.com/thumbnail?id=1WjSjYeXYeVzNcLCayXtccAIKJpOeY_bE&sz=w1100" alt="A six-foot white vinyl fence being installed in a Kerns Ridge backyard">
     
     <div id="svcBanner"></div>
@@ -691,7 +747,7 @@ var FORMS = {
 function show(name){
   if (name === "home") {
     var cur = document.querySelector(".screen.on");
-    if (cur && /^screen-hg(acts|movies|concerts|jobs|stores|rules|drive)$/.test(cur.id)) name = "hangout";
+    if (cur && /^screen-hg(acts|movies|concerts|jobs|stores|rules|drive|path)$/.test(cur.id)) name = "hangout";
   }
   document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
   document.getElementById("screen-" + name).classList.add("on");
@@ -1764,7 +1820,148 @@ var loadHgJobs = once(function(){
   }).catch(function(){ errBox(document.getElementById("hgJobs"), "junior jobs"); });
 });
 
-var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgjobs: loadHgJobs,
+/* ---------- Path Planner (The Hangout) — the plan lives ONLY on this phone ---------- */
+var PP_KEY = "krPathPlanV1";
+var PP_TEMPLATES = {
+  college: { label: "College Path", steps: [
+    "Make your school list (3–5 schools: reach, match, safety)",
+    "Visit a campus",
+    "Take the SAT or ACT — or check each school's test-optional policy",
+    "Ask two teachers or mentors for recommendation letters",
+    "Write your application essay",
+    "Submit applications by each school's deadline",
+    "File the FAFSA (it opens October 1)",
+    "Apply for scholarships",
+    "Compare your offers and pick your school",
+    "Pay the enrollment deposit by its deadline",
+    "Sign up for orientation and housing"
+  ]},
+  trade: { label: "Trade School / Certificate / Licensing Path", steps: [
+    "Pick your trade (HVAC, electrical, plumbing, welding, cosmetology, CDL, automotive, and more)",
+    "Find local programs that teach it",
+    "Check the NC license or certification the job requires — and the steps to earn it",
+    "Visit the program; ask about cost, schedule, and job placement",
+    "Apply and enroll",
+    "Line up tools, gear, or exam fees you'll need",
+    "Find an apprenticeship or part-time work in the trade while you train",
+    "Finish your program hours",
+    "Pass the certification or state licensing exam",
+    "Apply for your first full-time job in the trade"
+  ]},
+  gap: { label: "Gap Year Path", steps: [
+    "Get a job with real hours",
+    "Set a savings target — put the amount in this step's note",
+    "Open your own savings account if you don't have one",
+    "Pick 2–3 skills or experiences to build this year",
+    "Decide your next step: college, trade school, or full-time work — a gap year needs a defined next step, not an open end",
+    "Put a date on that next step (applications, enrollment, or a start date)",
+    "Every 3 months, check in: savings on track? next step on track?"
+  ]}
+};
+var PP_DESCS = {
+  college: "Four-year degree — applications, deadlines, financial aid",
+  trade: "Hands-on training, a certificate or license, then work",
+  gap: "Work, save, and build skills — with a set next step"
+};
+var ppState = null;        // {path, steps:[{t, done, date, note, custom}]}
+var ppLoaded = false;
+var ppResetArmed = false;
+var ppSwitchTo = null;
+
+function ppLoad(){
+  if (!ppLoaded) {
+    ppLoaded = true;
+    try { ppState = JSON.parse(localStorage.getItem(PP_KEY) || "null"); } catch(e) { ppState = null; }
+    if (!ppState || !PP_TEMPLATES[ppState.path] || !Array.isArray(ppState.steps)) ppState = null;
+  }
+  return ppState;
+}
+function ppSave(){
+  try {
+    if (ppState) localStorage.setItem(PP_KEY, JSON.stringify(ppState));
+    else localStorage.removeItem(PP_KEY);
+  } catch(e) {}
+}
+function ppPick(path){
+  var st = ppLoad();
+  if (st && st.path === path) { ppSwitchTo = null; ppRender(); return; }
+  if (st && ppSwitchTo !== path) { ppSwitchTo = path; ppResetArmed = false; ppRender(); return; }
+  ppSwitchTo = null; ppResetArmed = false;
+  ppState = { path: path, steps: PP_TEMPLATES[path].steps.map(function(t){
+    return { t: t, done: false, date: "", note: "", custom: false };
+  })};
+  ppSave(); ppRender();
+}
+function ppToggle(i, checked){
+  var st = ppLoad(); if (!st || !st.steps[i]) return;
+  st.steps[i].done = !!checked; ppResetArmed = false; ppSave(); ppRender();
+}
+function ppEdit(i, field, val){
+  var st = ppLoad(); if (!st || !st.steps[i]) return;
+  st.steps[i][field] = val; ppSave();
+}
+function ppAddStep(){
+  var st = ppLoad(); if (!st) return;
+  st.steps.push({ t: "", done: false, date: "", note: "", custom: true });
+  ppResetArmed = false; ppSave(); ppRender();
+  var titles = document.querySelectorAll("#ppPlan .ppTitle");
+  if (titles.length) titles[titles.length - 1].focus();
+}
+function ppDel(i){
+  var st = ppLoad(); if (!st || !st.steps[i]) return;
+  st.steps.splice(i, 1); ppResetArmed = false; ppSave(); ppRender();
+}
+function ppResetTap(){
+  if (!ppResetArmed) { ppResetArmed = true; ppSwitchTo = null; ppRender(); return; }
+  ppResetArmed = false; ppSwitchTo = null; ppState = null; ppSave(); ppRender();
+}
+function ppStepHTML(s, i){
+  var h = '<div class="ppStep' + (s.done ? ' isDone' : '') + '">' +
+    '<label class="ppChk"><input type="checkbox" onchange="ppToggle(' + i + ', this.checked)"' + (s.done ? ' checked' : '') + ' aria-label="Mark step done"></label>' +
+    '<div class="ppMain">';
+  if (s.custom) {
+    h += '<input class="ppIn ppTitle" type="text" placeholder="Your step — type it here" value="' + esc(s.t) + '" onchange="ppEdit(' + i + ', \'t\', this.value)">';
+  } else {
+    h += '<div class="ppT">' + esc(s.t) + '</div>';
+  }
+  h += '<div class="ppFields">' +
+      '<input class="ppIn ppDate" type="date" value="' + esc(s.date || "") + '" onchange="ppEdit(' + i + ', \'date\', this.value)" aria-label="Date for this step">' +
+      '<input class="ppIn ppNote" type="text" placeholder="Note (school, amount, name...)" value="' + esc(s.note || "") + '" onchange="ppEdit(' + i + ', \'note\', this.value)">' +
+    '</div></div>' +
+    '<button class="ppDel" onclick="ppDel(' + i + ')" aria-label="Delete this step">&times;</button></div>';
+  return h;
+}
+function ppRender(){
+  var st = ppLoad();
+  ["college", "trade", "gap"].forEach(function(k){
+    var b = document.getElementById("ppPick-" + k);
+    if (b) b.classList.toggle("on", !!st && st.path === k);
+    var d = document.getElementById("ppPickD-" + k);
+    if (d) d.textContent = (ppSwitchTo === k) ? "Tap again to switch paths — your current plan will be cleared" : PP_DESCS[k];
+    var info = document.getElementById("ppInfo-" + k);
+    if (info) info.style.display = (st && st.path === k) ? "" : "none";
+  });
+  var plan = document.getElementById("ppPlan");
+  if (!plan) return;
+  if (!st) {
+    plan.innerHTML = '<div class="card"><div class="det" style="margin-top:0">No plan yet — pick a path above and your step-by-step plan appears here. You can check steps off, add dates and notes, delete steps that don\'t fit, and add your own.</div></div>';
+    return;
+  }
+  var done = st.steps.filter(function(s){ return s.done; }).length;
+  var total = st.steps.length;
+  var pct = total ? Math.round(done * 100 / total) : 0;
+  var h = '<div class="sect">Your Plan — ' + esc(PP_TEMPLATES[st.path].label) + '</div>' +
+    '<div class="card"><div class="ttl">' + done + ' of ' + total + ' steps done</div>' +
+    '<div class="ppBarWrap"><div class="ppBar" style="width:' + pct + '%"></div></div></div>';
+  st.steps.forEach(function(s, i){ h += ppStepHTML(s, i); });
+  h += '<button class="claimBtn ppAdd" onclick="ppAddStep()">+ Add your own step</button>' +
+    '<button class="ppReset' + (ppResetArmed ? ' armed' : '') + '" onclick="ppResetTap()">' +
+    (ppResetArmed ? 'Tap again to start over — this clears your whole plan' : 'Start over / change path') + '</button>';
+  plan.innerHTML = h;
+}
+function loadPathPlanner(){ ppRender(); }
+
+var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgjobs: loadHgJobs, hgpath: loadPathPlanner,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
                 updates: function(){ loadUpdates(); loadWinners(); } };
