@@ -254,14 +254,22 @@
   #screen-hoa .faqQ{font-weight:600;font-size:15px;line-height:1.35;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
   #screen-hoa .faqA{font-size:14px;line-height:1.5;color:#33475B;padding-top:6px}
   #screen-hoa .faqArrow{color:#8A764E;flex:none}
-  #screen-hangout .hgRate{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
-  #screen-hangout .hgPost{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:8px;padding:9px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);cursor:pointer;font-family:inherit;text-decoration:none;color:#1c2430}
-  #screen-hangout .hgIc{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
-  #screen-hangout .hgIc svg{width:19px;height:19px}
-  #screen-hangout .hgT{font-size:16px;font-weight:700;color:#1c2430;line-height:1.2}
-  #screen-hangout .hgChev{margin-left:auto;color:#B6C2D2;font-size:24px}
-  #screen-hangout .stepRow{display:flex;gap:10px;margin-top:8px}
-  #screen-hangout .stepN{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#1E3D24,#2E5339);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .hgRate{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
+  .hgPost{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:8px;padding:9px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);cursor:pointer;font-family:inherit;text-decoration:none;color:#1c2430}
+  .hgIc{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
+  .hgIc svg{width:19px;height:19px}
+  .hgT{font-size:16px;font-weight:700;color:#1c2430;line-height:1.2}
+  .hgChev{margin-left:auto;color:#B6C2D2;font-size:24px}
+  .stepRow{display:flex;gap:10px;margin-top:8px}
+  .stepN{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#1E3D24,#2E5339);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  #screen-hangout .grid{display:flex;flex-direction:column;gap:8px}
+  #screen-hangout .btn{min-height:0;padding:9px 14px;border-radius:8px;justify-content:flex-start;text-align:left;gap:12px}
+  #screen-hangout .btn .ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  #screen-hangout .btn .ic svg{width:19px;height:19px}
+  #screen-hangout .btn .ic{background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
+  #screen-hangout .btn .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+  #screen-hangout .btn .t{font-size:16px;font-weight:700;line-height:1.2}
+  #screen-hangout .btn .chev{margin-left:auto;color:#B6C2D2;font-size:24px;font-weight:400;flex:0 0 auto}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -396,22 +404,53 @@
   <div class="screen" id="screen-hangout">
     <div class="heroCard"><div class="heroBody"><div class="det">Things to do, movies, concerts, first jobs, and the road to a driver's license — for Kerns Ridge's older kids (about 11 to 15) and their parents. Everything here is organized by adults: find something you like, then tell a parent, "I want to do this."</div></div></div>
 
+    
+    <div class="grid">
+      <button class="btn" data-go="hgacts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 3.8v3.4M15.5 3.8v3.4"/></svg></span><span class="tx"><span class="t">Things to Do</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgmovies"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8.5 5v14M15.5 5v14M4 9.5h4.5M4 14.5h4.5M15.5 9.5H20M15.5 14.5H20"/></svg></span><span class="tx"><span class="t">At the Movies</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgconcerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18.2V6.8l10-2v11.2"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="16.8" cy="16" r="2.7"/></svg></span><span class="tx"><span class="t">Concerts</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgjobs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4.5 12.5h15"/></svg></span><span class="tx"><span class="t">Junior Jobs</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgstores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 8h12.4l-1.1 12.2H6.9L5.8 8Z"/><path d="M9 10.2V6.8a3 3 0 0 1 6 0v3.4"/></svg></span><span class="tx"><span class="t">Jobs at Local Stores</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgrules"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.8h7.2L18 7.6v12.6H7Z"/><path d="M14 3.8v4h4M9.8 12h5.4M9.8 15.4h5.4"/></svg></span><span class="tx"><span class="t">NC Teen Work Rules</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hgdrive"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M9.8 13.4 5 15.5M14.2 13.4 19 15.5M12 9.6V4.2"/></svg></span><span class="tx"><span class="t">Driver's Ed &amp; Your License</span></span><span class="chev">›</span></button>
+    </div>
+
+    <div class="foot">The Hangout is information only — no sign-ups, no messaging, nothing posted by kids. Parents: everything here is here for you to see, too.</div>
+  </div>
+
+  <div class="screen" id="screen-hgacts">
     <div class="sect">Things to Do</div>
     <div id="hgActs"><div class="msg">Loading...</div></div>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgmovies">
     <div class="sect">At the Movies</div>
     <div class="card"><div class="det">Now playing at <b>Cinemark Tinseltown Salisbury</b>, 305 Faith Rd — our neighborhood theater. Showtimes change fast — listings are stamped with the date they were checked. No tickets are sold here; this is just what's playing, with the rating up front.</div></div>
     <div id="hgMovies"><div class="msg">Loading...</div></div>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgconcerts">
     <div class="sect">Concerts</div>
     <div class="card"><div class="det">Upcoming shows in Charlotte, Greensboro, and Raleigh, plus local Salisbury-area shows. Concerts are the one place The Hangout looks beyond the neighborhood — the big acts don't play closer than that.</div></div>
     <div id="hgConcerts"><div class="msg">Loading...</div></div>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgjobs">
     <div class="sect">Junior Jobs — Posted by Parents</div>
     <div class="card"><div class="det">Neighborhood jobs for teens: babysitting, pet sitting, mother's helper, yard help. <b>Every post is made by a parent, and the parent is the contact.</b> If a job looks right, a parent messages the posting parent on Facebook Messenger — teens are never contacted directly.</div></div>
     <div id="hgJobs"><div class="msg">Loading...</div></div>
     <a class="hgPost" href="https://docs.google.com/forms/d/e/1FAIpQLSchAl-9kDCMpTlFgrsQKTci6F_KWZG1l6Rm0S_kVkOmynblgw/viewform" target="_blank" rel="noopener"><span class="hgIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4.5 12.5h15"/></svg></span><span class="hgT">Parents: post a junior job <span class="paren">(tap to post)</span></span><span class="hgChev">›</span></a>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgstores">
     <div class="sect">Jobs at Local Stores</div>
     <div class="card"><div class="det">Minimum hiring ages and how applying actually works, so there are no wasted trips. <b>Ages are set by each store — always confirm before you go.</b></div></div>
     <div class="card"><div class="ttl">Food Lion</div>
@@ -431,6 +470,10 @@
       <div class="det"><b>How to apply:</b> On the company's careers site; interviews are in person at the store.</div>
       <div class="det"><b>You'll need:</b> A job offer first, then the Youth Employment Certificate before your first shift, and proof of age.</div></div>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgrules">
     <div class="sect">North Carolina Teen Work Rules</div>
     <div class="card"><div class="ttl">The rules every teen worker (and parent) should know</div>
       <div class="det"><b>Minimum age 14</b> for most jobs. The only under-14 exceptions are newspaper delivery (ages 12–13) and performing.</div>
@@ -440,6 +483,10 @@
       <div class="det"><b>No one under 18</b> can work in hazardous occupations.</div>
       <div class="det"><b>Neighborhood jobs are different:</b> babysitting, pet sitting, and yard help for families are not employer jobs — no certificate is needed for the Junior Jobs board above.</div></div>
 
+    
+  </div>
+
+  <div class="screen" id="screen-hgdrive">
     <div class="sect">Driver's Ed &amp; Your License</div>
     <div class="card"><div class="ttl">The path, step by step</div>
       <div class="stepRow"><div class="stepN">1</div><div class="det" style="margin-top:0"><b>Driver's ed — from age 14½.</b> 30 hours of classroom instruction plus 6 hours behind the wheel. Bring a birth certificate or passport to enroll. Finishing earns a Driver's Education Certificate.</div></div>
@@ -448,10 +495,10 @@
       <div class="stepRow"><div class="stepN">4</div><div class="det" style="margin-top:0"><b>Level 3 Full Provisional License.</b> After at least 6 months at Level 2 with a clean last 6 months.</div></div>
       <div class="det" style="margin-top:10px"><b>Signing up locally:</b> Rowan-Salisbury Schools runs driver's ed — register at rssed.org, under Students &amp; Families → Driver's Ed. Classes run through the high schools (a recent class cost $68; you must be 14½).</div></div>
 
-    <div class="foot">The Hangout is information only — no sign-ups, no messaging, nothing posted by kids. Parents: everything here is here for you to see, too.</div>
+    
   </div>
 
-  <div class="screen" id="screen-services">
+<div class="screen" id="screen-services">
     <img class="banner" src="https://drive.google.com/thumbnail?id=1WjSjYeXYeVzNcLCayXtccAIKJpOeY_bE&sz=w1100" alt="A six-foot white vinyl fence being installed in a Kerns Ridge backyard">
     
     <div id="svcBanner"></div>
@@ -1671,20 +1718,24 @@ function hgJobCard(r){
     (r[6] ? '<div class="det">' + esc(r[6]) + '</div>' : '') +
     (r[7] ? '<div class="det">💬 Message ' + esc(r[7]) + ' (the parent) on Facebook Messenger</div>' : '') + '</div>';
 }
-var loadHangout = once(function(){
+var loadHgActs = once(function(){
   fetchSheet("Hangout Activities", "A4:F40").then(function(rows){
     var real = rows.filter(function(r){ return r[1]; });
     document.getElementById("hgActs").innerHTML = real.length ? real.map(hgActCard).join("") :
       '<div class="msg">Nothing listed right now — check back soon.</div>';
   }).catch(function(){ errBox(document.getElementById("hgActs"), "activities"); });
+});
+var loadHgMovies = once(function(){
   fetchSheet("Hangout Movies", "A4:F40").then(function(rows){
     var stamp = "";
     rows.forEach(function(r){ if (!stamp && r[5]) stamp = r[5]; });
     var real = rows.filter(function(r){ return r[0] && !/^nothing here yet/i.test(r[0]); });
     document.getElementById("hgMovies").innerHTML = (real.length ? real.map(hgMovieCard).join("") :
-      '<div class="msg">Showtimes are checked daily — check back soon, or check the theater site for today\'s times.</div>') +
+      '<div class="msg">No showtimes posted right now — check back soon, or check the theater site for today\'s times.</div>') +
       (stamp ? '<div class="count">Showtimes checked ' + esc(stamp) + '</div>' : '');
   }).catch(function(){ errBox(document.getElementById("hgMovies"), "movie listings"); });
+});
+var loadHgConcerts = once(function(){
   fetchSheet("Hangout Concerts", "A4:F40").then(function(rows){
     var stamp = "";
     rows.forEach(function(r){ if (!stamp && r[5]) stamp = r[5]; });
@@ -1693,6 +1744,8 @@ var loadHangout = once(function(){
       '<div class="msg">No concerts listed right now — check back soon.</div>') +
       (stamp ? '<div class="count">Listings checked ' + esc(stamp) + '</div>' : '');
   }).catch(function(){ errBox(document.getElementById("hgConcerts"), "concert listings"); });
+});
+var loadHgJobs = once(function(){
   fetchSheet("Junior Jobs", "A4:H80").then(function(rows){
     var real = rows.filter(function(r){ return r[1] && !/^no listings yet/i.test(r[0] || ""); });
     document.getElementById("hgJobs").innerHTML = real.length ? real.map(hgJobCard).join("") :
@@ -1700,7 +1753,7 @@ var loadHangout = once(function(){
   }).catch(function(){ errBox(document.getElementById("hgJobs"), "junior jobs"); });
 });
 
-var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hangout: loadHangout,
+var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgjobs: loadHgJobs,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
                 updates: function(){ loadUpdates(); loadWinners(); } };
