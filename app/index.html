@@ -139,6 +139,14 @@
   .chip.claimedChip{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
   .card.isClaimed{opacity:.62}
   .claimBtn{display:block;text-align:center;margin-top:9px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(60,99,73,.28)}
+  #screen-schools .hsLink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:14px;padding:10px 16px;margin:0 0 10px;box-shadow:0 1px 4px rgba(31,38,32,.07);cursor:pointer;font-family:inherit}
+  #screen-schools .hsIc{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
+  #screen-schools .hsIc svg{width:17px;height:17px}
+  #screen-schools .hsT{font-size:16px;font-weight:700;color:#22301F;line-height:1.2}
+  #screen-schools .hsChev{margin-left:auto;color:#9AA5B1;font-size:20px}
+  .hsList{margin:2px 0 0;padding-left:19px}
+  .hsList li{font-size:14px;line-height:1.45;color:#1c2430;margin:0 0 7px}
+  .hsList li:last-child{margin-bottom:0}
   .dirphoto{width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin-top:10px}
   .photoWrap{position:relative;border-radius:16px;overflow:hidden;margin-top:10px}
   .photoWrap .dirphoto{margin-top:0;border-radius:0;display:block}
@@ -397,6 +405,47 @@
     
     <div class="card"><div class="det">Public, private, and charter schools near Kerns Ridge, plus state scholarships. Tuition is each school's published rate. Confirm current rates with the school.</div></div>
     <div id="schList"><div class="msg">Loading...</div></div>
+    <button class="hsLink" data-go="homeschool"><span class="hsIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.6 6.9 4.2 4 4.6v13.2c2.9-.4 6 0 8 1.6 2-1.6 5.1-2 8-1.6V4.6c-2.9-.4-6 0-8 1.6Z"/><path d="M12 6.2v13.2"/></svg></span><span class="hsT">Homeschool Hub</span><span class="hsChev">›</span></button>
+  </div>
+
+  <!-- HOMESCHOOL HUB -->
+  <div class="screen" id="screen-homeschool">
+    <div class="card"><div class="ttl">Homeschool Hub</div>
+      <div class="det">For Kerns Ridge families who homeschool, or are thinking about it — how to start in North Carolina, the rules to keep up with, local classes and groups, and a way to find each other.</div>
+    </div>
+    <div class="card"><div class="ttl">Start a Home School in NC</div>
+      <div class="det">North Carolina home schools register with the Division of Non-Public Education (DNPE). Their page walks through the requirements and the Notice of Intent, step by step.</div>
+      <a class="claimBtn" href="https://www.doa.nc.gov/divisions/non-public-education/home-schools/requirements-recommendations" target="_blank" rel="noopener">Visit the DNPE Home School Page</a>
+    </div>
+    <div class="card"><div class="ttl">NC Home School Requirements</div>
+      <ul class="hsList">
+        <li>File a <b>Notice of Intent</b> with DNPE before you start (for children ages 7–16). File after July 1 — DNPE does not accept them in May or June — and wait for DNPE's acknowledgment before withdrawing your child from their current school.</li>
+        <li>The teaching parent must have a high school diploma or its equivalent.</li>
+        <li>Teach on a regular schedule at least 9 calendar months of the year.</li>
+        <li><b>Test every year:</b> a nationally normed, standardized achievement test covering spelling, grammar, reading, and mathematics, for each student.</li>
+        <li>Keep on file at your home school, for at least one calendar year: attendance records, immunization records, and your annual test results — and provide them to DNPE if asked.</li>
+        <li>Review and update your home school information in the DNPE portal each year.</li>
+      </ul>
+    </div>
+    <div class="sect">LOCAL HOMESCHOOL OPPORTUNITIES</div>
+    <div class="card"><div class="ttl">Salisbury Parks &amp; Recreation — Homeschool Connections</div>
+      <div class="det">PE, art ("Creations"), and social time in one class. 10-week sessions, Monday–Wednesday 1:00–2:00 PM at City Park Center (316 Lake Dr) and Hall Gym (1402 W Bank St). Ages 5–12.</div>
+      <div class="det">Register at salisburync.gov/play · Info: (704) 638-5295</div>
+    </div>
+    <div class="card"><div class="ttl">Rowan County Home School Association (RCHSA)</div>
+      <div class="det">A support group for homeschool families in Rowan County: field trips, monthly support meetings, a Science Fair, Field Day, and a Spelling Bee.</div>
+      <div class="det">rchsa.com · info@rchsa.com</div>
+    </div>
+    <div class="card"><div class="ttl">Grace Christian Co-op NC</div>
+      <div class="det">A parent-led co-op in Rowan County for grades K–6: small-group classes, field trips, and family support. Find them on Facebook under "Grace Christian Co-op NC."</div>
+    </div>
+    <div class="card"><div class="ttl">THSG S.H.A.R.E.</div>
+      <div class="det">A secular homeschool support group for Rowan, Cabarrus, and surrounding areas — activities, resources, and education support. Find them on Facebook.</div>
+    </div>
+    <div class="sect">HOMESCHOOL FAMILIES IN KERNS RIDGE</div>
+    <div class="card"><div class="det">Homeschool families who want to connect with each other can join this list. <b>Only families who choose to be listed appear here</b> — nobody is added automatically, and you can be removed any time by asking.</div></div>
+    <div id="hsFamList"><div class="msg">Loading...</div></div>
+    <a class="claimBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSc4zTOcs1bgheLTmtwYMrDw-K0Sfm88MweKmRxNcA85EwkFJw/viewform" target="_blank" rel="noopener">Join the list</a>
   </div>
 
   <!-- WINNERS -->
@@ -1204,6 +1253,20 @@ var loadSchools = once(function(){
   }).catch(function(){ errBox(document.getElementById("schList"), "schools"); });
 });
 
+/* ---------- Homeschool Hub ---------- */
+function hsFamCard(r){
+  return '<div class="card"><div class="ttl">' + esc(r[1] || "") + '</div>' +
+    ((r[2] || r[3]) ? '<div class="sub">' + (r[2] ? 'Lot ' + esc(r[2]) : '') + (r[2] && r[3] ? ' · ' : '') + (r[3] ? esc(r[3]) : '') + '</div>' : '') +
+    (r[4] ? '<div class="det">💬 ' + esc(r[4]) + ' on Messenger</div>' : '') + '</div>';
+}
+var loadHomeschool = once(function(){
+  fetchSheet("Homeschool Families", "A4:E80").then(function(rows){
+    var real = rows.filter(function(r){ return r[1]; });
+    document.getElementById("hsFamList").innerHTML = real.length ? real.map(hsFamCard).join("") :
+      '<div class="msg">No families are listed yet — yours could be the first.</div>';
+  }).catch(function(){ errBox(document.getElementById("hsFamList"), "the homeschool families list"); });
+});
+
 /* ---------- Services ---------- */
 var BIZ_PHOTOS = {
   "patricia": ["photos/patricia-paint-1.jpg","photos/patricia-paint-2.jpg","photos/patricia-paint-3.jpg","photos/patricia-paint-4.jpg","photos/patricia-paint-5.jpg","photos/patricia-paint-6.jpg","photos/patricia-paint-7.jpg","photos/patricia-paint-8.jpg","photos/patricia-paint-9.jpg"]
@@ -1511,7 +1574,7 @@ var loadUpdates = once(function(){
 /* ---------- Packages ---------- */
 
 var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll,
-                schools: loadSchools, services: loadServices,
+                schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
                 updates: function(){ loadUpdates(); loadWinners(); } };
 
