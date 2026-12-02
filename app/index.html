@@ -254,6 +254,14 @@
   #screen-hoa .faqQ{font-weight:600;font-size:15px;line-height:1.35;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
   #screen-hoa .faqA{font-size:14px;line-height:1.5;color:#33475B;padding-top:6px}
   #screen-hoa .faqArrow{color:#8A764E;flex:none}
+  #screen-hangout .hgRate{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
+  #screen-hangout .hgPost{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:8px;padding:9px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);cursor:pointer;font-family:inherit;text-decoration:none;color:#1c2430}
+  #screen-hangout .hgIc{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
+  #screen-hangout .hgIc svg{width:19px;height:19px}
+  #screen-hangout .hgT{font-size:16px;font-weight:700;color:#1c2430;line-height:1.2}
+  #screen-hangout .hgChev{margin-left:auto;color:#B6C2D2;font-size:24px}
+  #screen-hangout .stepRow{display:flex;gap:10px;margin-top:8px}
+  #screen-hangout .stepN{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#1E3D24,#2E5339);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -302,6 +310,7 @@
       <button class="btn" data-go="updates"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 10.4v3.2h2.6l9.8 5V5.4l-9.8 5H3.8Z"/><path d="M7 13.8v3.9a1.7 1.7 0 0 0 3.4 0v-2.6"/><path d="M18.8 9.2a3.6 3.6 0 0 1 0 5.6"/></svg></span><span class="tx"><span class="t">Neighborhood News</span></span><span class="chev">›</span></button>
       <button class="btn" data-go="lostfound"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg></span><span class="tx"><span class="t">Lost &amp; Found</span></span><span class="chev">›</span></button>
       <button class="btn wide" data-go="market"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 8h12.4l-1.1 12.2H6.9L5.8 8Z"/><path d="M9 10.2V6.8a3 3 0 0 1 6 0v3.4"/></svg></span><span class="tx"><span class="t">Sell, Free, Help Wanted</span></span><span class="chev">›</span></button>
+      <button class="btn" data-go="hangout"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 14.5 8.7 20.1 9.4 16 13.2 17.1 18.8 12 16 6.9 18.8 8 13.2 3.9 9.4 9.5 8.7Z"/></svg></span><span class="tx"><span class="t">The Hangout</span></span><span class="chev">›</span></button>
       <button class="btn" data-go="services"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.9M12 17.7v2.9M3.4 12h2.9M17.7 12h2.9M5.9 5.9l2 2M16.1 16.1l2 2M18.1 5.9l-2 2M7.9 16.1l-2 2"/></svg></span><span class="tx"><span class="t">Services &amp; Recommendations</span></span><span class="chev">›</span></button>
       
       
@@ -383,6 +392,65 @@
 
   <!-- EMERGENCY -->
   <!-- SERVICES -->
+  <!-- THE HANGOUT -->
+  <div class="screen" id="screen-hangout">
+    <div class="heroCard"><div class="heroBody"><div class="det">Things to do, movies, concerts, first jobs, and the road to a driver's license — for Kerns Ridge's older kids (about 11 to 15) and their parents. Everything here is organized by adults: find something you like, then tell a parent, "I want to do this."</div></div></div>
+
+    <div class="sect">Things to Do</div>
+    <div id="hgActs"><div class="msg">Loading...</div></div>
+
+    <div class="sect">At the Movies</div>
+    <div class="card"><div class="det">Now playing at <b>Cinemark Tinseltown Salisbury</b>, 305 Faith Rd — our neighborhood theater. Showtimes change fast — listings are stamped with the date they were checked. No tickets are sold here; this is just what's playing, with the rating up front.</div></div>
+    <div id="hgMovies"><div class="msg">Loading...</div></div>
+
+    <div class="sect">Concerts</div>
+    <div class="card"><div class="det">Upcoming shows in Charlotte, Greensboro, and Raleigh, plus local Salisbury-area shows. Concerts are the one place The Hangout looks beyond the neighborhood — the big acts don't play closer than that.</div></div>
+    <div id="hgConcerts"><div class="msg">Loading...</div></div>
+
+    <div class="sect">Junior Jobs — Posted by Parents</div>
+    <div class="card"><div class="det">Neighborhood jobs for teens: babysitting, pet sitting, mother's helper, yard help. <b>Every post is made by a parent, and the parent is the contact.</b> If a job looks right, a parent messages the posting parent on Facebook Messenger — teens are never contacted directly.</div></div>
+    <div id="hgJobs"><div class="msg">Loading...</div></div>
+    <a class="hgPost" href="https://docs.google.com/forms/d/e/1FAIpQLSchAl-9kDCMpTlFgrsQKTci6F_KWZG1l6Rm0S_kVkOmynblgw/viewform" target="_blank" rel="noopener"><span class="hgIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4.5 12.5h15"/></svg></span><span class="hgT">Parents: post a junior job <span class="paren">(tap to post)</span></span><span class="hgChev">›</span></a>
+
+    <div class="sect">Jobs at Local Stores</div>
+    <div class="card"><div class="det">Minimum hiring ages and how applying actually works, so there are no wasted trips. <b>Ages are set by each store — always confirm before you go.</b></div></div>
+    <div class="card"><div class="ttl">Food Lion</div>
+      <div class="det"><b>Minimum age:</b> 16</div>
+      <div class="det"><b>How to apply:</b> Online only, at foodlion.com/careers. Create an applicant account and apply to a specific posting; if you're picked, the interview is at the store. There are no paper applications.</div>
+      <div class="det"><b>You'll need:</b> A job offer first, then the Youth Employment Certificate (next section) before your first shift, and proof of age.</div></div>
+    <div class="card"><div class="ttl">Chick-fil-A</div>
+      <div class="det"><b>Minimum age:</b> Set by each restaurant — some hire at 14–15</div>
+      <div class="det"><b>How to apply:</b> Each restaurant is independently owned. Find the restaurant on chick-fil-a.com's employment page and apply there, or ask in person — it's the operator's choice. Interviews are in person.</div>
+      <div class="det"><b>You'll need:</b> A job offer first, then the Youth Employment Certificate before your first shift, and proof of age.</div></div>
+    <div class="card"><div class="ttl">McDonald's</div>
+      <div class="det"><b>Minimum age:</b> Varies by restaurant — some hire at 14</div>
+      <div class="det"><b>How to apply:</b> Online at jobs.mchire.com (a short chat-style application, about 10 minutes — you can schedule an interview at the end), or ask at the restaurant.</div>
+      <div class="det"><b>You'll need:</b> A job offer first, then the Youth Employment Certificate before your first shift, and proof of age.</div></div>
+    <div class="card"><div class="ttl">Wendy's · Taco Bell · Burger King · KFC · Chipotle · Panera</div>
+      <div class="det"><b>Minimum age:</b> 16 (on company postings)</div>
+      <div class="det"><b>How to apply:</b> On the company's careers site; interviews are in person at the store.</div>
+      <div class="det"><b>You'll need:</b> A job offer first, then the Youth Employment Certificate before your first shift, and proof of age.</div></div>
+
+    <div class="sect">North Carolina Teen Work Rules</div>
+    <div class="card"><div class="ttl">The rules every teen worker (and parent) should know</div>
+      <div class="det"><b>Minimum age 14</b> for most jobs. The only under-14 exceptions are newspaper delivery (ages 12–13) and performing.</div>
+      <div class="det"><b>Youth Employment Certificate — required for everyone under 18.</b> After a job offer, the employer, the teen, and a parent or guardian complete it together online on the NC Department of Labor website, before the first shift.</div>
+      <div class="det"><b>Ages 14–15:</b> at most 3 hours on a school day and 18 hours in a school week; 8 hours a day and 40 hours a week when school is out. Work only between 7 AM and 7 PM (9 PM when school is out), outside school hours, and take a 30-minute break after 5 hours in a row.</div>
+      <div class="det"><b>Ages 16–17:</b> no state limit on daily or weekly hours, but no work between 11 PM and 5 AM on school nights.</div>
+      <div class="det"><b>No one under 18</b> can work in hazardous occupations.</div>
+      <div class="det"><b>Neighborhood jobs are different:</b> babysitting, pet sitting, and yard help for families are not employer jobs — no certificate is needed for the Junior Jobs board above.</div></div>
+
+    <div class="sect">Driver's Ed &amp; Your License</div>
+    <div class="card"><div class="ttl">The path, step by step</div>
+      <div class="stepRow"><div class="stepN">1</div><div class="det" style="margin-top:0"><b>Driver's ed — from age 14½.</b> 30 hours of classroom instruction plus 6 hours behind the wheel. Bring a birth certificate or passport to enroll. Finishing earns a Driver's Education Certificate.</div></div>
+      <div class="stepRow"><div class="stepN">2</div><div class="det" style="margin-top:0"><b>Level 1 Limited Learner Permit — at 15.</b> Go to an NCDMV driver license office with a parent or guardian. Bring proof of identity and date of birth, your Social Security number, proof of NC residency, and your Driver's Education Certificate. Pass the written, traffic-signs, and vision tests; the permit fee is $25.50. Driving is supervised only.</div></div>
+      <div class="stepRow"><div class="stepN">3</div><div class="det" style="margin-top:0"><b>Level 2 Limited Provisional License — at 16.</b> After 9 months on the permit, at least 60 hours of logged driving, a clean last 6 months (no moving violations or seat-belt/phone infractions), and a passed road test.</div></div>
+      <div class="stepRow"><div class="stepN">4</div><div class="det" style="margin-top:0"><b>Level 3 Full Provisional License.</b> After at least 6 months at Level 2 with a clean last 6 months.</div></div>
+      <div class="det" style="margin-top:10px"><b>Signing up locally:</b> Rowan-Salisbury Schools runs driver's ed — register at rssed.org, under Students &amp; Families → Driver's Ed. Classes run through the high schools (a recent class cost $68; you must be 14½).</div></div>
+
+    <div class="foot">The Hangout is information only — no sign-ups, no messaging, nothing posted by kids. Parents: everything here is here for you to see, too.</div>
+  </div>
+
   <div class="screen" id="screen-services">
     <img class="banner" src="https://drive.google.com/thumbnail?id=1WjSjYeXYeVzNcLCayXtccAIKJpOeY_bE&sz=w1100" alt="A six-foot white vinyl fence being installed in a Kerns Ridge backyard">
     
@@ -1573,7 +1641,66 @@ var loadUpdates = once(function(){
 
 /* ---------- Packages ---------- */
 
-var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll,
+/* ---------- The Hangout ---------- */
+var JUNIORJOBS_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSchAl-9kDCMpTlFgrsQKTci6F_KWZG1l6Rm0S_kVkOmynblgw/viewform";
+function hgActCard(r){
+  return '<div class="card"><div class="ttl">' + esc(r[1] || "") + '</div>' +
+    '<div style="margin:5px 0">' + (r[0] ? '<span class="chip">' + esc(r[0]) + '</span> ' : '') + (r[3] ? '<span class="chip">' + esc(r[3]) + '</span>' : '') + '</div>' +
+    (r[2] ? '<div class="sub">📍 ' + esc(r[2]) + '</div>' : '') +
+    (r[4] ? '<div class="det">' + esc(r[4]) + '</div>' : '') +
+    (r[5] ? '<div class="sub">Run by: ' + esc(r[5]) + '</div>' : '') + '</div>';
+}
+function hgMovieCard(r){
+  return '<div class="card"><div class="ttl">' + esc(r[0] || "") +
+    (r[1] ? ' <span class="chip hgRate">' + esc(r[1]) + '</span>' : '') +
+    (r[2] ? ' <span class="chip">' + esc(r[2]) + '</span>' : '') + '</div>' +
+    (r[3] ? '<div class="det"><b>Today:</b> ' + esc(r[3]) + '</div>' : '') +
+    (r[4] ? '<div class="det"><b>Tomorrow:</b> ' + esc(r[4]) + '</div>' : '') + '</div>';
+}
+function hgConcertCard(r){
+  return '<div class="card"><div class="ttl">' + esc(r[1] || "") + '</div>' +
+    '<div style="margin:5px 0">' + (r[0] ? '<span class="chip">' + esc(r[0]) + '</span>' : '') + '</div>' +
+    (r[2] ? '<div class="sub">📍 ' + esc(r[2]) + (r[3] ? ' · ' + esc(r[3]) : '') + '</div>' : '') +
+    (r[4] ? '<div class="det">' + esc(r[4]) + '</div>' : '') + '</div>';
+}
+function hgJobCard(r){
+  var who = [r[1], r[2] ? "Lot " + r[2] : ""].filter(Boolean).join(" · ");
+  return '<div class="card"><div class="ttl">' + esc(r[5] || "Junior job") + (r[3] ? ' — ' + esc(r[3]) : '') + '</div>' +
+    '<div style="margin:5px 0">' + (r[4] ? '<span class="chip">Ages ' + esc(r[4]) + '</span> ' : '') + (r[0] ? '<span class="chip">' + esc(r[0]) + '</span>' : '') + '</div>' +
+    (who ? '<div class="sub">👤 Posted by ' + esc(who) + '</div>' : '') +
+    (r[6] ? '<div class="det">' + esc(r[6]) + '</div>' : '') +
+    (r[7] ? '<div class="det">💬 Message ' + esc(r[7]) + ' (the parent) on Facebook Messenger</div>' : '') + '</div>';
+}
+var loadHangout = once(function(){
+  fetchSheet("Hangout Activities", "A4:F40").then(function(rows){
+    var real = rows.filter(function(r){ return r[1]; });
+    document.getElementById("hgActs").innerHTML = real.length ? real.map(hgActCard).join("") :
+      '<div class="msg">Nothing listed right now — check back soon.</div>';
+  }).catch(function(){ errBox(document.getElementById("hgActs"), "activities"); });
+  fetchSheet("Hangout Movies", "A4:F40").then(function(rows){
+    var stamp = "";
+    rows.forEach(function(r){ if (!stamp && r[5]) stamp = r[5]; });
+    var real = rows.filter(function(r){ return r[0] && !/^nothing here yet/i.test(r[0]); });
+    document.getElementById("hgMovies").innerHTML = (real.length ? real.map(hgMovieCard).join("") :
+      '<div class="msg">Showtimes are checked daily — check back soon, or check the theater site for today\'s times.</div>') +
+      (stamp ? '<div class="count">Showtimes checked ' + esc(stamp) + '</div>' : '');
+  }).catch(function(){ errBox(document.getElementById("hgMovies"), "movie listings"); });
+  fetchSheet("Hangout Concerts", "A4:F40").then(function(rows){
+    var stamp = "";
+    rows.forEach(function(r){ if (!stamp && r[5]) stamp = r[5]; });
+    var real = rows.filter(function(r){ return r[1]; });
+    document.getElementById("hgConcerts").innerHTML = (real.length ? real.map(hgConcertCard).join("") :
+      '<div class="msg">No concerts listed right now — check back soon.</div>') +
+      (stamp ? '<div class="count">Listings checked ' + esc(stamp) + '</div>' : '');
+  }).catch(function(){ errBox(document.getElementById("hgConcerts"), "concert listings"); });
+  fetchSheet("Junior Jobs", "A4:H80").then(function(rows){
+    var real = rows.filter(function(r){ return r[1] && !/^no listings yet/i.test(r[0] || ""); });
+    document.getElementById("hgJobs").innerHTML = real.length ? real.map(hgJobCard).join("") :
+      '<div class="msg">No junior jobs posted yet — parents, be the first to post one below.</div>';
+  }).catch(function(){ errBox(document.getElementById("hgJobs"), "junior jobs"); });
+});
+
+var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hangout: loadHangout,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
                 updates: function(){ loadUpdates(); loadWinners(); } };
