@@ -402,7 +402,7 @@
   <!-- SERVICES -->
   <!-- THE HANGOUT -->
   <div class="screen" id="screen-hangout">
-    <div class="heroCard"><div class="heroBody"><div class="det">Things to do, movies, concerts, first jobs, and the road to a driver's license — for Kerns Ridge's older kids (about 11 to 15) and their parents. Everything here is organized by adults: find something you like, then tell a parent, "I want to do this."</div></div></div>
+    <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1jVUrLqmXO6QNE86tQdb2cy8HbjD1TZR2&sz=w1100" alt="Teens hanging out: porch laughs, movie night, music, basketball, and a first job"><div class="heroBody"><div class="det">Things to do, movies, concerts, first jobs, and the road to a driver's license — for Kerns Ridge's older kids (about 11 to 15) and their parents. Everything here is organized by adults: find something you like, then tell a parent, "I want to do this."</div></div></div>
 
     
     <div class="grid">
@@ -682,6 +682,10 @@ var FORMS = {
 };
 
 function show(name){
+  if (name === "home") {
+    var cur = document.querySelector(".screen.on");
+    if (cur && /^screen-hg(acts|movies|concerts|jobs|stores|rules|drive)$/.test(cur.id)) name = "hangout";
+  }
   document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
   document.getElementById("screen-" + name).classList.add("on");
   var hb = document.querySelector(".hdrHome"); if (hb) hb.style.display = (name === "home") ? "none" : "";
