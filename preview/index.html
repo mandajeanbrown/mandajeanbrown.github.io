@@ -138,10 +138,6 @@
   .chip{font-size:13px;font-weight:600;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;border-radius:999px;padding:5px 11px}
   .chip.claimedChip{background:linear-gradient(180deg,#2E5339,#1E3D24);color:#fff}
   .card.isClaimed{opacity:.62}
-  .chip.looseChip{background:linear-gradient(180deg,#D64541,#B03227);color:#fff}
-  .card.isLoose{border:2px solid #C0392B}
-  .looseCard{background:#FDECEA}
-  .claimBtn.looseBtn{background:linear-gradient(180deg,#D64541,#B03227)}
   .tourPin{background:none;border:none}
   .tourPin span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#D64541;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
   .claimBtn{display:block;text-align:center;margin-top:9px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(60,99,73,.28)}
@@ -588,9 +584,6 @@
   <!-- LOST & FOUND (everything: pets, packages, items) -->
   <div class="screen" id="screen-lostfound">
     <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1xJPhtZwhXaGVnLV5BHtq3qUvBY5lpjUR&sz=w1100" alt="A lost and found crate on a porch, with a found dog"><div class="heroBody"><div class="det">Lost something, or found something? It's all in one list here — pets, packages, and everything else. Use Facebook Messenger for communication. Items are posted with their photos; for pets and packages, swap photos on Messenger.</div></div></div>
-    <div class="card looseCard"><div class="ttl">🚨 Pet on the loose?</div>
-      <div class="det">If a pet just got out, post an alert. It lands on this board and pings every phone with Notify Me on, so the whole neighborhood can keep an eye out within minutes.</div>
-      <a class="claimBtn looseBtn" href="https://docs.google.com/forms/d/e/1FAIpQLScun0qH74F3VJv2hIeqV6tz9snGb6eKpGSZTWD3K3yW0iCjgA/viewform" target="_blank" rel="noopener">Post a pet alert</a></div>
     <div id="lfList"><div class="msg">Loading...</div></div>
     <a class="lfLink" href="https://docs.google.com/forms/d/e/1FAIpQLSeULpC4p_VfkzaMRzdHvgKhja-cxYQbvOdD1Qw8iMzinL7oLg/viewform" target="_blank" rel="noopener"><span class="lfIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.8" cy="8" r="1.7"/><circle cx="10.4" cy="5.6" r="1.7"/><circle cx="14.6" cy="5.6" r="1.7"/><circle cx="18" cy="8.6" r="1.7"/><path d="M12.4 11.2c2.9 0 5.2 2.3 5.2 4.6 0 1.6-1.2 2.7-2.8 2.7-1 0-1.7-.5-2.4-.5s-1.4.5-2.4.5c-1.6 0-2.8-1.1-2.8-2.7 0-2.3 2.3-4.6 5.2-4.6Z"/></svg></span><span class="lfT">Post a lost or found pet</span><span class="lfChev">›</span></a>
     <a class="lfLink" href="https://docs.google.com/forms/d/e/1FAIpQLSczple8ahqgJtdB311EZIMldUKEGoxjTRHVfP-XP0X8Dx_YbA/viewform" target="_blank" rel="noopener"><span class="lfIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.3 12 3l8.5 4.3v9.4L12 21l-8.5-4.3V7.3Z"/><path d="M3.5 7.3 12 11.8l8.5-4.5"/><path d="M12 11.8V21"/></svg></span><span class="lfT">Post a lost or found package</span><span class="lfChev">›</span></a>
@@ -1716,13 +1709,12 @@ var CLAIM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScDeHV9tIuP-6HqC_
 function claimLink(kind, r){ return CLAIM_FORM_URL + encodeURIComponent(kind + "::" + (r[0] || "") + "::" + (r[5] || "")); }
 function claimBtn(kind, r){ return '<a class="claimBtn" href="' + claimLink(kind, r) + '" target="_blank" rel="noopener">Claim this post</a>'; }
 function isClaimed(r){ return (r[9] || "") === "Claimed"; }
-function isLoose(r){ return /loose/i.test(r[9] || ""); }
 function claimChip(r){ return isClaimed(r) ? ' <span class="chip claimedChip">\u2713 Claimed</span>' : (r[9] ? ' <span class="chip">' + esc(r[9]) + '</span>' : ''); }
 function claimGone(r, ci){ if(!isClaimed(r) || !r[ci]) return false; var t = new Date(String(r[ci]).replace(" ", "T")); return !isNaN(t) && (Date.now() - t.getTime() > 24*3600*1000); }
 function petCard(r){
-  return '<div class="card' + (isClaimed(r) ? ' isClaimed' : '') + (isLoose(r) ? ' isLoose' : '') + '"><div class="ttl">🐾 ' + esc(r[0] || "") + '</div>' +
+  return '<div class="card' + (isClaimed(r) ? ' isClaimed' : '') + '"><div class="ttl">🐾 ' + esc(r[0] || "") + '</div>' +
     '<div style="margin:5px 0"><span class="chip">' + esc(r[1] || "") + '</span> <span class="chip blue">Pet</span>' +
-    (isLoose(r) ? ' <span class="chip looseChip">🚨 On the loose</span>' : claimChip(r)) + '</div>' +
+    claimChip(r) + '</div>' +
     (r[2] ? '<div class="det">' + esc(r[2]) + '</div>' : '') +
     '<div class="sub">📍 ' + esc(r[3] || "") + (r[4] ? ' · ' + esc(r[4]) : '') + '</div>' +
     '<div class="sub">' + esc(r[5] || "") + (r[6] ? ' · Lot ' + esc(r[6]) : '') + '</div>' +
