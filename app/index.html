@@ -142,6 +142,8 @@
   .card.isLoose{border:2px solid #C0392B}
   .looseCard{background:#FDECEA}
   .claimBtn.looseBtn{background:linear-gradient(180deg,#D64541,#B03227)}
+  .tourPin{background:none;border:none}
+  .tourPin span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#D64541;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
   .claimBtn{display:block;text-align:center;margin-top:9px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(60,99,73,.28)}
   #screen-schools .hsLink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-radius:14px;padding:10px 16px;margin:0 0 10px;box-shadow:0 1px 4px rgba(31,38,32,.07);cursor:pointer;font-family:inherit}
   #screen-schools .hsIc{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
@@ -377,11 +379,20 @@
   <div class="screen" id="screen-directory">
     
     <div class="card" style="padding:10px"><div class="legend"><span class="lgi"><span class="sw" style="background:#FFC327"></span>App user</span><span class="lgi"><span class="sw" style="background:#2563EB"></span>Sold</span><span class="lgi"><span class="sw" style="background:#8A94A6"></span>For sale</span><span class="lgi"><span class="sw" style="background:#12275F"></span>Pool House</span><span class="lgi" id="lgSeason" style="display:none"></span></div><div id="dirMap"><div class="msg">Loading...</div></div>
-    <div class="fnote" style="margin-top:9px">Lot lines, sizes, and sale status come from Rowan County records and are approximate. Tap a lot to see its size, frontage, and lot lines. Zoom in to see lot numbers, and in close for the length of each lot line.</div></div>
+    <div class="fnote" style="margin-top:9px">Lot lines, sizes, and sale status come from Rowan County records and are approximate. Tap a lot to see its size, frontage, and lot lines. Zoom in to see lot numbers, and in close for the length of each lot line.</div><button id="tourToggle" type="button" class="claimBtn" style="display:none;margin-top:10px">🎄 Show the Holiday Lights Tour</button></div>
     <input class="search" id="dirSearch" type="search" placeholder="Search name, address, or lot #" autocomplete="off">
     <div class="count" id="dirCount"></div>
     <div id="dirList"><div class="msg">Loading the directory...</div></div>
     <div class="foot"><a class="postbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdTS-APqVVS1x9pG40aHUtsd4iQLNqSa2zch8W3WQ4shFq9Zg/viewform" target="_blank" rel="noopener">Claim your lot</a></div>
+  </div>
+
+  <!-- HOLIDAY LIGHTS TOUR -->
+  <div class="screen" id="screen-lightstour">
+    <div class="sect">Holiday Lights Tour</div>
+    <div class="card"><div class="det">Every Kerns Ridge house with its Christmas lights up, in one drive-by list. The stops are numbered in lot order — follow them on the map, enjoy the lights, then vote for your favorite in the Best Lights competition.</div>
+    <div class="det">A house joins the tour when its Christmas lights are marked in the Lot Directory.</div></div>
+    <div id="tourList"><div class="msg">Loading the tour...</div></div>
+    <div id="tourActions"></div>
   </div>
 
   <!-- EVENTS -->
@@ -412,6 +423,7 @@
     <img class="banner" src="https://drive.google.com/thumbnail?id=1v6ql2_VM75IOkrtMsA8jB81WCoLPArB9&sz=w1100" alt="Champions">
     <div id="winList"><div class="msg">Loading...</div></div>
     <img class="banner" src="https://drive.google.com/thumbnail?id=1zmAXuDusMTyhpdktouM2tCCCOdz3oiFC&sz=w1100" alt="Community Competitions">
+    <button class="hsLink" data-go="lightstour"><span class="hsIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5.5 6h-3L19 15H5L9.5 9h-3L12 3Z"/><path d="M12 15v3"/><path d="M8.5 21h7"/></svg></span><span class="hsT">Holiday Lights Tour</span><span class="hsChev">›</span></button>
   </div>
 
   <!-- FOR SALE / LEND & BORROW / HELP WANTED (one page) -->
@@ -1153,6 +1165,7 @@ function buildPlotMap(){
           showParcel(f);
           showSelSegs(f);
         });
+        if (f.properties.lot) krCenters[String(f.properties.lot)] = lyr.getBounds().getCenter();
         if (!f.properties.common) {
           krLabels.addLayer(L.tooltip({ permanent:true, direction:"center", className:"lotLbl", interactive:false })
             .setContent(f.properties.lot + (seasonalFor(f.properties.lot) === "candy" ? " \uD83C\uDF83" : seasonalFor(f.properties.lot) === "lights" ? " \uD83C\uDF84" : "")).setLatLng(lyr.getBounds().getCenter()));
@@ -1162,6 +1175,8 @@ function buildPlotMap(){
     krSegs.addTo(krMap);
     krSelSegs.addTo(krMap);
     krMap.fitBounds(layer.getBounds(), { padding:[8,8] });
+    krTour = L.layerGroup();
+    if (tourWanted) setTour(true);
     var anySeason = null;
     data.features.forEach(function(f){ if (f.properties.lot && seasonalFor(f.properties.lot)) anySeason = seasonalFor(f.properties.lot); });
     var lg = document.getElementById("lgSeason");
@@ -1189,6 +1204,8 @@ var loadDirectory = once(function(){
     });
     renderDir();
     buildPlotMap();
+    var tb = document.getElementById("tourToggle");
+    if (tb && tourStopsFrom(dirData).length) { tb.style.display = ""; tb.addEventListener("click", function(){ setTour(!tourOn); }); }
   }).catch(function(){ errBox(document.getElementById("dirList"), "the directory"); buildPlotMap(); });
 });
 var LOT_AWARDS = {"103": "Chili Cook-Off"};
@@ -1972,10 +1989,60 @@ function ppRender(){
 }
 function loadPathPlanner(){ ppRender(); }
 
+/* ---------- Holiday Lights Tour ---------- */
+var krTour = null, krCenters = {}, tourOn = false, tourWanted = false;
+function tourStopsFrom(data){
+  return (data || []).filter(function(d){ return /yes/i.test(d.lights || "") && d.addr; })
+    .sort(function(a, b){ return (+a.lot) - (+b.lot); });
+}
+function setTour(on){
+  tourOn = on; tourWanted = on;
+  var btn = document.getElementById("tourToggle");
+  if (btn) btn.textContent = on ? "🎄 Hide the Holiday Lights Tour" : "🎄 Show the Holiday Lights Tour";
+  if (!krMap || !krTour) return;
+  krTour.clearLayers();
+  if (!on) { if (krMap.hasLayer(krTour)) krMap.removeLayer(krTour); return; }
+  var stops = tourStopsFrom(dirData || []);
+  var pts = [];
+  stops.forEach(function(d, i){
+    var c = krCenters[String(d.lot)];
+    if (!c) return;
+    pts.push(c);
+    krTour.addLayer(L.marker(c, { icon: L.divIcon({ className: "tourPin", html: "<span>" + (i + 1) + "</span>", iconSize: [26, 26], iconAnchor: [13, 13] }) }));
+  });
+  if (pts.length > 1) krTour.addLayer(L.polyline(pts, { color: "#D64541", weight: 3, dashArray: "6 6", opacity: .85 }));
+  krTour.addTo(krMap);
+  if (pts.length) krMap.fitBounds(L.latLngBounds(pts), { padding: [24, 24] });
+  setTimeout(function(){ krMap.invalidateSize(); }, 250);
+}
+var loadLightsTour = once(function(){
+  fetchSheet("Neighborhood Directory", "A5:K300").then(function(rows){
+    var data = [];
+    rows.forEach(function(r){ if (!r[0]) return; data.push({ lot: r[0], addr: r[1] || "", name: r[2] || "", lights: r[9] || "" }); });
+    var stops = tourStopsFrom(data);
+    var box = document.getElementById("tourList");
+    if (!stops.length) {
+      box.innerHTML = '<div class="msg">No houses are on the tour yet. As neighbors mark their Christmas lights in the Lot Directory, their houses will show up here.</div>';
+    } else {
+      box.innerHTML = stops.map(function(d, i){
+        return '<div class="card"><div class="ttl">Stop ' + (i + 1) + ' — Lot ' + esc(d.lot) + '</div>' +
+          '<div class="sub">🎄 ' + esc(d.addr) + '</div>' +
+          (d.name ? '<div class="det">' + esc(d.name) + '</div>' : '') + '</div>';
+      }).join("");
+    }
+    var act = document.getElementById("tourActions");
+    act.innerHTML = '<div class="card"><div class="ttl">Saw them all?</div>' +
+      '<div class="det">Pick the house that did it best, and see where every stop sits on the neighborhood map.</div>' +
+      '<a class="claimBtn" href="' + FORMS.christmas + '" target="_blank" rel="noopener">Vote for Best Lights</a>' +
+      '<a class="claimBtn" href="#" id="tourMapBtn" style="margin-top:8px">See the stops on the map</a></div>';
+    document.getElementById("tourMapBtn").addEventListener("click", function(e){ e.preventDefault(); show("directory"); setTour(true); });
+  }).catch(function(){ errBox(document.getElementById("tourList"), "the lights tour"); });
+});
+
 var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgpath: loadPathPlanner,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
-                updates: function(){ loadUpdates(); loadWinners(); } };
+                updates: function(){ loadUpdates(); loadWinners(); }, lightstour: loadLightsTour };
 
 // ---------- HOME WARRANTY CHECKLIST (check marks saved on this phone) ----------
 (function(){
