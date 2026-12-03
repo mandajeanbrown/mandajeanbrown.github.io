@@ -202,6 +202,8 @@
   .leaflet-container{font:inherit}
   .leaflet-tooltip.lotLbl{background:transparent;border:none;box-shadow:none;padding:0;color:#12275F;font-weight:700;font-size:11px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
   .leaflet-tooltip.lotLbl:before{display:none}
+  .leaflet-tooltip.seasonLbl{background:transparent;border:none;box-shadow:none;padding:0;font-size:26px;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+  .leaflet-tooltip.seasonLbl:before{display:none}
   .leaflet-tooltip.segLbl{background:transparent;border:none;box-shadow:none;padding:0;color:#374151;font-weight:600;font-size:10px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
   .leaflet-tooltip.segLbl:before{display:none}
   .krBaseCtl{display:flex;gap:6px}
@@ -457,7 +459,7 @@
     <div class="heroCard"><img class="heroImg" src="https://drive.google.com/thumbnail?id=1TQpsRrJn7C5S4vdmfwFcMQO0ajc23sIM&sz=w1100" alt="Teens playing basketball at a driveway hoop"></div>
     <div class="sect">Things to Do</div>
     <div id="hgActs"><div class="msg">Loading...</div></div>
-    <div class="card"><div class="ttl">More to explore</div><div class="det">Full schedules and sign-ups live on each place's own site:</div><a class="claimBtn" href="https://salisburync.gov/Government/Parks-and-Recreation/Programs-and-Events" target="_blank" rel="noopener">Salisbury Parks &amp; Recreation</a><a class="claimBtn" href="https://www.rowanpubliclibrary.org/" target="_blank" rel="noopener" style="margin-top:8px">Rowan Public Library</a><a class="claimBtn" href="https://rocabymca.org/locations/jf-hurley-family-ymca" target="_blank" rel="noopener" style="margin-top:8px">J.F. Hurley YMCA</a><a class="claimBtn" href="https://collectorscove.com/events" target="_blank" rel="noopener" style="margin-top:8px">Collector's Cove — Events</a></div>
+    <div class="card"><div class="ttl">More to explore</div><div class="det">Full schedules and sign-ups live on each place's own site:</div><a class="claimBtn" href="https://salisburync.gov/Government/Parks-and-Recreation/Programs-and-Events" target="_blank" rel="noopener">Salisbury Parks &amp; Recreation</a><a class="claimBtn" href="https://www.rowanpubliclibrary.org/" target="_blank" rel="noopener" style="margin-top:8px">Rowan Public Library</a><a class="claimBtn" href="https://rocabymca.org/locations/jf-hurley-family-ymca" target="_blank" rel="noopener" style="margin-top:8px">J.F. Hurley YMCA</a><a class="claimBtn" href="https://collectorscove.com/events" target="_blank" rel="noopener" style="margin-top:8px">Collector's Cove — Events</a><a class="claimBtn" href="https://iredell.cap.gov" target="_blank" rel="noopener" style="margin-top:8px">Civil Air Patrol — Iredell Composite Squadron</a></div>
 
     
   </div>
@@ -1033,7 +1035,7 @@ function showLot(n){
 }
 /*MAPGEN-END*/
 // ---------- REAL PLOT MAP (Rowan County parcel lines; traced map is the fallback) ----------
-var krMap = null, krSel = null, krLabels = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
+var krMap = null, krSel = null, krLabels = null, krSeason = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
 function segTip(s){
   return L.tooltip({ permanent:true, direction:"center", className:"segLbl", interactive:false })
     .setContent(s[2] + " ft").setLatLng([s[1], s[0]]);
@@ -1090,9 +1092,6 @@ function seasonalFor(n){
 }
 function parcelStyle(f){
   if (f.properties.common) return { color:"#12275F", weight:1.2, fillColor:"#12275F", fillOpacity:.55 };
-  var sf = seasonalFor(f.properties.lot);
-  if (sf === "candy") return { color:"#9A4A0F", weight:1.6, fillColor:"#E8762D", fillOpacity:.65 };
-  if (sf === "lights") return { color:"#7B1F1A", weight:1.6, fillColor:"#D64541", fillOpacity:.6 };
   if (lotHasInfo(f.properties.lot)) return { color:"#12275F", weight:1.2, fillColor:"#FFC327", fillOpacity:.55 };
   var st = f.properties.status;
   if (st === "forsale" || st === "lot") return { color:"#12275F", weight:1.2, fillColor:"#8A94A6", fillOpacity:.55 };
@@ -1146,6 +1145,7 @@ function buildPlotMap(){
     } });
     krMap.addControl(new KRBaseCtl({ position:'topright' }));
     krLabels = L.layerGroup();
+    krSeason = L.layerGroup();
     krSegs = L.layerGroup();
     krSelSegs = L.layerGroup();
     var layer = L.geoJSON(data, {
@@ -1161,12 +1161,18 @@ function buildPlotMap(){
         if (f.properties.lot) krCenters[String(f.properties.lot)] = lyr.getBounds().getCenter();
         if (!f.properties.common) {
           krLabels.addLayer(L.tooltip({ permanent:true, direction:"center", className:"lotLbl", interactive:false })
-            .setContent(f.properties.lot + (seasonalFor(f.properties.lot) === "candy" ? " \uD83C\uDF83" : seasonalFor(f.properties.lot) === "lights" ? " \uD83C\uDF84" : "")).setLatLng(lyr.getBounds().getCenter()));
+            .setContent(f.properties.lot).setLatLng(lyr.getBounds().getCenter()));
+          var sfPin = seasonalFor(f.properties.lot);
+          if (sfPin) {
+            krSeason.addLayer(L.tooltip({ permanent:true, direction:"center", className:"seasonLbl", interactive:false, offset:[0,-16] })
+              .setContent(sfPin === "lights" ? "\uD83C\uDF84" : "\uD83C\uDF83").setLatLng(lyr.getBounds().getCenter()));
+          }
         }
       }
     }).addTo(krMap);
     krSegs.addTo(krMap);
     krSelSegs.addTo(krMap);
+    krSeason.addTo(krMap);
     krMap.fitBounds(layer.getBounds(), { padding:[8,8] });
     krTour = L.layerGroup();
     if (tourWanted) setTour(true);
@@ -1175,7 +1181,7 @@ function buildPlotMap(){
     var lg = document.getElementById("lgSeason");
     if (lg && anySeason) {
       lg.style.display = "";
-      lg.innerHTML = anySeason === "candy" ? '<span class="sw" style="background:#E8762D"></span>\uD83C\uDF83 Handing out candy' : '<span class="sw" style="background:#D64541"></span>\uD83C\uDF84 Christmas lights';
+      lg.innerHTML = anySeason === "candy" ? '\uD83C\uDF83 Handing out candy' : '\uD83C\uDF84 Christmas lights';
     }
     var upd = function(){
       if (krMap.getZoom() >= 17) { if (!krMap.hasLayer(krLabels)) krLabels.addTo(krMap); }
