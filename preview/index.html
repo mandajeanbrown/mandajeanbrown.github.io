@@ -812,15 +812,26 @@ function fetchSheet(name, range, headers){
   var url = "https://docs.google.com/spreadsheets/d/" + SID +
             "/gviz/tq?tqx=out:json&headers=" + (headers == null ? 1 : headers) +
             "&range=" + range + "&sheet=" + encodeURIComponent(name);
-  return fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    var j = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    return j.table.rows.map(function(row){
-      return (row.c || []).map(function(c){
-        if (!c) return "";
-        return (c.f != null ? String(c.f) : (c.v != null ? String(c.v) : "")).trim();
+  function attempt(){
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 10000) : null;
+    function done(){ if (timer) clearTimeout(timer); }
+    return fetch(url, ctl ? { signal: ctl.signal } : undefined).then(function(r){ return r.text(); }).then(function(t){
+      done();
+      var j = JSON.parse(t.substring(t.indexOf("{"), t.lastIndexOf("}") + 1));
+      return j.table.rows.map(function(row){
+        return (row.c || []).map(function(c){
+          if (!c) return "";
+          return (c.f != null ? String(c.f) : (c.v != null ? String(c.v) : "")).trim();
+        });
       });
-    });
-  });
+    }).catch(function(e){ done(); throw e; });
+  }
+  /* Dec 7, 2026: Google's gviz feed can hang for minutes on a cold load
+     without ever erroring, which stranded the directory, events, map and
+     tour on "Loading..." — time each attempt out at 10s and retry once
+     automatically before giving up (the load then offers a tap to retry). */
+  return attempt().catch(function(){ return attempt(); });
 }
 /* CSV fetch for document-style tabs (section headers + tables mixed).
    gviz drops single-column text rows above a table, so tabs like
@@ -852,7 +863,17 @@ function fetchSheetCSV(gid, cols){
 }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
 function errBox(el, what){
-  el.innerHTML = '<div class="msg">Could not load ' + what + '. Check your connection and try again.</div>';
+  el.innerHTML = '<div class="msg">Could not load ' + what + '. It\'s taking longer than usual.<br><button type="button" class="claimBtn" style="margin-top:10px" onclick="krRetryLoad(this)">Tap to retry</button></div>';
+}
+function krRetryLoad(btn){
+  btn.textContent = "Loading...";
+  btn.disabled = true;
+  ONCE_FNS.forEach(function(w){ w.resetOnce(); });
+  var scr = btn.closest ? btn.closest(".screen") : null;
+  if (scr && scr.id && scr.id.indexOf("screen-") === 0) {
+    var nm = scr.id.substring(7);
+    if (LOADERS[nm]) LOADERS[nm]();
+  }
 }
 function phoneHTML(text){
   var digits = (text || "").replace(/\D/g, "");
@@ -868,7 +889,8 @@ function webHTML(text){
   if (!/^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(tok)) return "";
   return '<div class="sub">🌐 <a class="weblink" href="https://' + esc(tok) + '" target="_blank" rel="noopener">' + esc(text) + '</a></div>';
 }
-function once(fn){ var done = false; return function(){ if (done) return; done = true; fn(); }; }
+var ONCE_FNS = [];
+function once(fn){ var done = false; var w = function(){ if (done) return; done = true; fn(); }; w.resetOnce = function(){ done = false; }; ONCE_FNS.push(w); return w; }
 
 /* ---------- Directory ---------- */
 var dirData = [];
@@ -1060,7 +1082,7 @@ function showLot(n){
 }
 /*MAPGEN-END*/
 // ---------- REAL PLOT MAP (Rowan County parcel lines; traced map is the fallback) ----------
-var krMap = null, krSel = null, krLabels = null, krSeason = null, krSeasonKind = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
+var krMap = null, krSel = null, krLabels = null, krSeason = null, krSeasonKind = null, krLayer = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
 function segTip(s){
   return L.tooltip({ permanent:true, direction:"center", className:"segLbl", interactive:false })
     .setContent(s[2] + " ft").setLatLng([s[1], s[0]]);
@@ -1140,12 +1162,42 @@ function showParcel(f){
     '<div class="det">No info added for this lot yet.</div>' + lotFactsHTML(p);
   document.getElementById("lotPop").style.display = "block";
 }
+/* Populate the seasonal markers from the directory data we have now.
+   Used when the map was first built while the directory fetch was still
+   stuck, so the markers were drawn from an empty list. */
+function fillSeasonFromData(){
+  if (!krSeason || !krMap) return;
+  krSeasonKind = null;
+  krFeatures.forEach(function(f){
+    if (!f.properties.lot || f.properties.common) return;
+    var sf = seasonalFor(f.properties.lot);
+    if (!sf) return;
+    krSeasonKind = sf;
+    var c = krCenters[String(f.properties.lot)];
+    if (c) krSeason.addLayer(L.tooltip({ permanent:true, direction:"center", className:"seasonLbl", interactive:false, offset:[0,-16] })
+      .setContent(sf === "lights" ? "\uD83C\uDF84" : "\uD83C\uDF83").setLatLng(c));
+  });
+  if (krSeasonKind === "lights") {
+    if (tourOn) { if (!krMap.hasLayer(krSeason)) krSeason.addTo(krMap); }
+    else if (krMap.hasLayer(krSeason)) krMap.removeLayer(krSeason);
+  } else if (krSeasonKind === "candy" && !krMap.hasLayer(krSeason)) krSeason.addTo(krMap);
+  var lgF = document.getElementById("lgSeason");
+  if (lgF && krSeasonKind === "candy") { lgF.innerHTML = '\uD83C\uDF83 Handing out candy'; lgF.style.display = ""; }
+}
 function buildPlotMap(){
   document.getElementById("lotPopClose").addEventListener("click", function(e){
     e.preventDefault();
     document.getElementById("lotPop").style.display = "none";
   });
-  if (krMap) { setTimeout(function(){ krMap.invalidateSize(); }, 250); return; }
+  if (krMap) {
+    setTimeout(function(){ krMap.invalidateSize(); }, 250);
+    /* If the first build ran while the directory data was still stuck, the
+       parcels and seasonal markers were drawn without it — redraw them now
+       that the data is here (e.g. after a tap-to-retry reload). */
+    if (krLayer) { krLayer.setStyle(parcelStyle); if (krSel) krSel.setStyle({ weight:3, color:"#2563EB" }); }
+    if (krSeason && !krSeason.getLayers().length) fillSeasonFromData();
+    return;
+  }
   if (typeof L === "undefined") { buildMap(); return; }
   fetch("kr-parcels.geojson?v=20261119c").then(function(r){ return r.json(); }).then(function(data){
     krFeatures = data.features;
@@ -1195,6 +1247,7 @@ function buildPlotMap(){
         }
       }
     }).addTo(krMap);
+    krLayer = layer;
     krSegs.addTo(krMap);
     krSelSegs.addTo(krMap);
     /* Dec 7, 2026 (Amanda): the Christmas tree markers stay OFF the map until
@@ -1207,9 +1260,12 @@ function buildPlotMap(){
     krTour = L.layerGroup();
     if (tourWanted) setTour(true);
     var lg = document.getElementById("lgSeason");
-    if (lg && krSeasonKind) {
-      lg.innerHTML = krSeasonKind === "candy" ? '\uD83C\uDF83 Handing out candy' : '\uD83C\uDF84 Christmas lights';
-      lg.style.display = (krSeasonKind === "lights" && !tourOn) ? "none" : "";
+    /* Dec 7, 2026 (Amanda): no Christmas lights entry in the legend at all —
+       the trees only appear with the tour, so the legend doesn't need one.
+       The October candy entry stays. */
+    if (lg && krSeasonKind === "candy") {
+      lg.innerHTML = '\uD83C\uDF83 Handing out candy';
+      lg.style.display = "";
     }
     var upd = function(){
       if (krMap.getZoom() >= 17) { if (!krMap.hasLayer(krLabels)) krLabels.addTo(krMap); }
@@ -2096,8 +2152,6 @@ function setTour(on){
   if (krSeason && krSeasonKind === "lights") {
     if (on) { if (!krMap.hasLayer(krSeason)) krSeason.addTo(krMap); }
     else if (krMap.hasLayer(krSeason)) krMap.removeLayer(krSeason);
-    var lgS = document.getElementById("lgSeason");
-    if (lgS) lgS.style.display = on ? "" : "none";
   }
   krTour.clearLayers();
   if (!on) { if (krMap.hasLayer(krTour)) krMap.removeLayer(krTour); return; }
