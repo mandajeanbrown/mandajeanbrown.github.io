@@ -1060,7 +1060,7 @@ function showLot(n){
 }
 /*MAPGEN-END*/
 // ---------- REAL PLOT MAP (Rowan County parcel lines; traced map is the fallback) ----------
-var krMap = null, krSel = null, krLabels = null, krSeason = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
+var krMap = null, krSel = null, krLabels = null, krSeason = null, krSeasonKind = null, krFacts = {}, krSegs = null, krSelSegs = null, krFeatures = [];
 function segTip(s){
   return L.tooltip({ permanent:true, direction:"center", className:"segLbl", interactive:false })
     .setContent(s[2] + " ft").setLatLng([s[1], s[0]]);
@@ -1197,16 +1197,19 @@ function buildPlotMap(){
     }).addTo(krMap);
     krSegs.addTo(krMap);
     krSelSegs.addTo(krMap);
-    krSeason.addTo(krMap);
+    /* Dec 7, 2026 (Amanda): the Christmas tree markers stay OFF the map until
+       the Holiday Lights Tour is shown — setTour() adds/removes krSeason with
+       the tour. Other seasonal markers (October candy) show as before. */
+    krSeasonKind = null;
+    data.features.forEach(function(f){ if (f.properties.lot && seasonalFor(f.properties.lot)) krSeasonKind = seasonalFor(f.properties.lot); });
+    if (krSeasonKind !== "lights") krSeason.addTo(krMap);
     krMap.fitBounds(layer.getBounds(), { padding:[8,8] });
     krTour = L.layerGroup();
     if (tourWanted) setTour(true);
-    var anySeason = null;
-    data.features.forEach(function(f){ if (f.properties.lot && seasonalFor(f.properties.lot)) anySeason = seasonalFor(f.properties.lot); });
     var lg = document.getElementById("lgSeason");
-    if (lg && anySeason) {
-      lg.style.display = "";
-      lg.innerHTML = anySeason === "candy" ? '\uD83C\uDF83 Handing out candy' : '\uD83C\uDF84 Christmas lights';
+    if (lg && krSeasonKind) {
+      lg.innerHTML = krSeasonKind === "candy" ? '\uD83C\uDF83 Handing out candy' : '\uD83C\uDF84 Christmas lights';
+      lg.style.display = (krSeasonKind === "lights" && !tourOn) ? "none" : "";
     }
     var upd = function(){
       if (krMap.getZoom() >= 17) { if (!krMap.hasLayer(krLabels)) krLabels.addTo(krMap); }
@@ -2090,6 +2093,12 @@ function setTour(on){
   var btn = document.getElementById("tourToggle");
   if (btn) btn.textContent = on ? "🎄 Hide the Holiday Lights Tour" : "🎄 Show the Holiday Lights Tour";
   if (!krMap || !krTour) return;
+  if (krSeason && krSeasonKind === "lights") {
+    if (on) { if (!krMap.hasLayer(krSeason)) krSeason.addTo(krMap); }
+    else if (krMap.hasLayer(krSeason)) krMap.removeLayer(krSeason);
+    var lgS = document.getElementById("lgSeason");
+    if (lgS) lgS.style.display = on ? "" : "none";
+  }
   krTour.clearLayers();
   if (!on) { if (krMap.hasLayer(krTour)) krMap.removeLayer(krTour); return; }
   var stops = tourStopsFrom(dirData || []);
