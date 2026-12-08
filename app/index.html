@@ -2155,16 +2155,14 @@ function setTour(on){
   }
   krTour.clearLayers();
   if (!on) { if (krMap.hasLayer(krTour)) krMap.removeLayer(krTour); return; }
-  var stops = tourStopsFrom(dirData || []);
+  /* Dec 7, 2026 (Amanda): the tour shows the Christmas trees only — no
+     numbered pins and no route line. Just frame the map on the tree lots;
+     the numbered stop list lives on the Holiday Lights Tour page. */
   var pts = [];
-  stops.forEach(function(d, i){
+  tourStopsFrom(dirData || []).forEach(function(d){
     var c = krCenters[String(d.lot)];
-    if (!c) return;
-    pts.push(c);
-    krTour.addLayer(L.marker(c, { icon: L.divIcon({ className: "tourPin", html: "<span>" + (i + 1) + "</span>", iconSize: [26, 26], iconAnchor: [13, 13] }) }));
+    if (c) pts.push(c);
   });
-  if (pts.length > 1) krTour.addLayer(L.polyline(pts, { color: "#D64541", weight: 3, dashArray: "6 6", opacity: .85 }));
-  krTour.addTo(krMap);
   if (pts.length) krMap.fitBounds(L.latLngBounds(pts), { padding: [24, 24] });
   setTimeout(function(){ krMap.invalidateSize(); }, 250);
 }
