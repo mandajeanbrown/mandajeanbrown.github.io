@@ -72,7 +72,7 @@
   .sect:first-of-type{margin-top:10px}
   .search{width:100%;font-size:16px;padding:14px 18px;border:1.5px solid #E2E6EC;border-radius:999px;margin:6px 0 4px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
   .count{font-size:13px;color:#5A6B84;margin:6px 4px 10px}
-  #screen-newhere .togHead{display:flex;align-items:center;gap:10px}
+  #screen-newhere .togHead{display:flex;align-items:center;gap:10px;cursor:pointer}
   #screen-newhere .sectToggle{display:flex;align-items:center;gap:10px}
   #screen-newhere .sectArrow{float:none;margin-left:auto}
   #screen-newhere .nhIc{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
@@ -386,7 +386,8 @@
       <div class="taskRow"><div class="taskMain"><div class="taskT">Kerns Ridge Salisbury</div><div class="taskD">A private group where neighbors connect. You can also follow it in the Forum app, which gathers all your Facebook groups in one place.</div></div></div>
       <div class="chips"><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.facebook.ember&hl=en_US">▶️ Google Play app</a><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/forum-a-facebook-app/id6758308862">🍎 App Store app</a></div>
       </div></div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4M8.8 12h.01M12 12h.01M15.2 12h.01M8.8 15.4h.01M12 15.4h.01M15.2 15.4h.01M8.8 18.8h.01M12 18.8h.01M15.2 18.8h.01"/></svg></span><span>Tax Assessment Calculator</span></div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4M8.8 12h.01M12 12h.01M15.2 12h.01M8.8 15.4h.01M12 15.4h.01M15.2 15.4h.01M8.8 18.8h.01M12 18.8h.01M15.2 18.8h.01"/></svg></span><span>Tax Assessment Calculator</span><span class="sectArrow">▾</span></div>
+      <div class="togBody">
       <div class="det">See what a home's property taxes come to at the current rates. Enter the home's assessed value — it's on the Rowan County tax bill.</div>
       <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="taxVal" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Assessed value in dollars"></div>
       <input class="taxRange" id="taxRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Assessed value slider">
@@ -408,19 +409,23 @@
         <div class="det">Average Kerns Ridge home: $390,300 assessed — $5,620 a year</div>
       </div>
       <div class="fnote">Estimate only, using 2026 tax rates (Town of East Spencer $0.86 + Rowan County $0.58 per $100). Only one exclusion can apply to a property. The disabled veteran exclusion is the NC exclusion for qualifying disabled veterans and surviving spouses. The Elderly or Disabled Homestead Exclusion is for owners age 65 or older, or totally and permanently disabled — 2026 income limit: $38,800 for all owners.</div>
+      </div>
     </div>
     <div class="sect">Escrow, Tax Assessments &amp; Your Mortgage</div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.8 8h6.4M8.8 11.5h6.4M8.8 15h4"/></svg></span><span>If your mortgage payment went up</span></div>
-      <div class="det">An escrow shortage means your property taxes or homeowner's insurance went up. Your mortgage servicer raises your monthly payment to cover the shortage, usually spread over 12 months. Here are options to look into:</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.8 8h6.4M8.8 11.5h6.4M8.8 15h4"/></svg></span><span>If your mortgage payment went up</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">A shortage means your taxes or insurance went up. Your servicer raises your payment to cover it, usually over 12 months.</div>
       <ul class="escList">
-        <li><b>Spread it out longer.</b> Ask your servicer to spread the shortage over 24–36 months instead of 12 months. There is a letter template below that you can copy and send.</li>
-        <li><b>Pay it in one lump sum.</b> Paying the shortage in one lump sum keeps your monthly payment lower.</li>
-        <li><b>Check the statement for errors.</b> Read your escrow analysis statement and check it for errors — like the wrong tax amount, or insurance billed twice.</li>
-        <li><b>Shop your insurance.</b> If insurance drove the increase, shop for a new homeowner's policy. A lower premium lowers the escrow payment at the next analysis.</li>
+        <li><b>Spread it out longer.</b> Ask your servicer for 24–36 months instead of 12 — letter template below.</li>
+        <li><b>Pay it in one lump sum.</b> This keeps your monthly payment lower.</li>
+        <li><b>Check for errors.</b> Wrong tax amounts and double-billed insurance show up — look your escrow analysis over.</li>
+        <li><b>Shop your insurance.</b> If insurance caused the increase, a cheaper policy lowers the next escrow payment.</li>
       </ul>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.2 7.2 12 13l7.8-5.8"/></svg></span><span>Letter template: ask for a longer spread</span></div>
-      <div class="det">Copy this letter and fill in the parts in [brackets]. Send it to your mortgage servicer — the company you make your payment to. You can mail it, or send it through your servicer's website.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.2 7.2 12 13l7.8-5.8"/></svg></span><span>Letter template: ask for a longer spread</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Copy this letter, fill in the [brackets], and send it to your mortgage servicer — by mail or through their website.</div>
       <div class="tmplBox" id="escTemplate">Subject: Request to spread escrow shortage over [24/36] months — Loan #[loan number]
 
 Dear [mortgage servicer name],
@@ -432,35 +437,48 @@ Thank you,
 [phone number]
 [email address]</div>
       <button class="copyBtn" id="escCopyBtn" type="button">Copy the letter template</button>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-6.8 6.8M8.9 8.9h.01M15.1 15.1h.01"/></svg></span><span>Property tax exclusions — and how to get them</span></div>
-      <div class="det">North Carolina has two exclusions that lower the taxable value of your home. Only one exclusion can apply to a home. You apply once — you do not have to apply again every year, unless something changes.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-6.8 6.8M8.9 8.9h.01M15.1 15.1h.01"/></svg></span><span>Property tax exclusions — and how to get them</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Two North Carolina exclusions lower your home's taxable value. Only one applies per home. You apply once — no yearly renewal unless something changes.</div>
       <div class="exclItem">
         <div class="exclT">Disabled Veteran Exclusion</div>
-        <div class="exclD">The first $45,000 of your home's assessed value is not taxed. It is for a veteran with a total and permanent service-connected disability, or a surviving spouse who has not remarried. There is no income limit.</div>
-        <div class="exclD"><b>How to apply:</b> Fill out Form NCDVA-9 (Certification for Disabled Veteran's Property Tax Exclusion) and take it to a veterans service office — the Rowan County Veterans Service Office or a State Veterans Service Center — to be certified. Bring your VA benefits letter. Then fill out Form AV-9 (Application for Property Tax Relief) and file both forms with the Rowan County Tax Administration office by June 1.</div>
+        <div class="exclD">The first $45,000 of assessed value is not taxed. For veterans with a total, permanent service-connected disability, and unmarried surviving spouses. No income limit.</div>
+        <div class="exclD"><b>How to apply:</b> Get Form NCDVA-9 certified at a veterans service office (bring your VA benefits letter), then file it with Form AV-9 at the Rowan County Tax Administration office by June 1.</div>
       </div>
       <div class="exclItem">
         <div class="exclT">Elderly or Disabled Homestead Exclusion</div>
-        <div class="exclD">The greater of $25,000 or 50% of your home's assessed value is not taxed. You must be 65 or older, or totally and permanently disabled. For 2026, the total income of all owners cannot be over $38,800.</div>
-        <div class="exclD"><b>How to apply:</b> Fill out Form AV-9 (Application for Property Tax Relief) and file it with the Rowan County Tax Administration office by June 1. If you qualify because of a disability, a Certification of Disability (Form AV-9A) is also required.</div>
+        <div class="exclD">The greater of $25,000 or 50% of assessed value is not taxed. For owners 65+, or totally and permanently disabled. 2026 income limit (all owners): $38,800.</div>
+        <div class="exclD"><b>How to apply:</b> File Form AV-9 with the Rowan County Tax Administration office by June 1. Disability applicants also need Form AV-9A (Certification of Disability).</div>
       </div>
-      <div class="fnote">Applications are taken during the January listing period and must be filed by June 1 of the year you are applying for. Forms are available from the Rowan County Tax Administration office and on the NC Department of Revenue website.</div>
+      <div class="fnote">Apply during the January listing period, by June 1. Forms are at the county tax office and on the NC Department of Revenue website.</div>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21.5v-17"/><path d="M5.5 4.8c4-2.1 6.5 1.9 13 .3v9.2c-6.5 1.6-9-2.4-13-.3"/></svg></span><span>Appeal your assessed value</span></div>
-      <div class="det">Think your assessed value is too high? You can appeal it. Start with an informal review with the Rowan County Tax Administration, then a formal appeal to the Board of Equalization and Review. Appeals have deadlines tied to the tax year — check the county tax page for the current window. Bring evidence: recent sales of similar homes, an appraisal, or errors in your property record (square footage, bedrooms, condition).</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21.5v-17"/><path d="M5.5 4.8c4-2.1 6.5 1.9 13 .3v9.2c-6.5 1.6-9-2.4-13-.3"/></svg></span><span>Appeal your assessed value</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Think your value is too high? You can appeal. Start with an informal review (Rowan County Tax Administration), then a formal appeal to the Board of Equalization and Review. Deadlines vary by tax year — check the county tax page. Bring evidence: sales of similar homes, an appraisal, or errors in your property record.</div>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg></span><span>Circuit Breaker tax deferral</span></div>
-      <div class="det">If you qualify for the Elderly or Disabled exclusion but your income is a bit higher — up to $58,200 in 2026 — the Circuit Breaker may still help. It limits your property taxes to a percentage of your income: 4% if your income is at or under $38,800, or 5% if it is between $38,800 and $58,200. The rest is deferred, not forgiven — the deferred amount becomes a lien on the home and comes due, with interest, when the home is sold or transferred, or after the owner's death. Unlike the exclusions, this one requires a new application every year: file Form AV-9 with the Rowan County Tax Administration office by June 1.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg></span><span>Circuit Breaker tax deferral</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">If your income is over the exclusion limit but under $58,200 (2026), the Circuit Breaker caps your property taxes at 4% of income — 5% if your income is $38,800 to $58,200. The rest is deferred, not forgiven: it becomes a lien, due with interest when the home is sold or transferred, or after the owner's death. Unlike the exclusions, apply every year — Form AV-9, county tax office, by June 1.</div>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.6"/><path d="M6.2 6.2l3.4 3.4M14.4 14.4l3.4 3.4M17.8 6.2l-3.4 3.4M9.6 14.4l-3.4 3.4"/></svg></span><span>If you can't make the new payment</span></div>
-      <div class="det">Contact your mortgage servicer early and ask about loss mitigation: forbearance (a temporary pause or reduction in payments) or a loan modification. Free help is available from HUD-approved housing counselors — call 800-569-4287 or visit hud.gov. Never pay a company that promises to fix your mortgage for a fee.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.6"/><path d="M6.2 6.2l3.4 3.4M14.4 14.4l3.4 3.4M17.8 6.2l-3.4 3.4M9.6 14.4l-3.4 3.4"/></svg></span><span>If you can't make the new payment</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Call your servicer early and ask about loss mitigation — forbearance (a temporary pause or smaller payments) or a loan modification. Free help: HUD-approved counselors, 800-569-4287 or hud.gov. Never pay a company that promises to fix your mortgage.</div>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="15" rx="2"/><path d="M3.8 9.8h16.4M8 3.4v4M16 3.4v4M7.6 14h3.4M13 14h3.4M7.6 17.2h3.4"/></svg></span><span>Behind on the property tax itself?</span></div>
-      <div class="det">Contact the Rowan County Tax Collector about a payment plan before the bill goes to foreclosure. Paying something on schedule is always better than letting it sit.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="15" rx="2"/><path d="M3.8 9.8h16.4M8 3.4v4M16 3.4v4M7.6 14h3.4M13 14h3.4M7.6 17.2h3.4"/></svg></span><span>Behind on the property tax itself?</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Ask the Rowan County Tax Collector about a payment plan before the bill goes to foreclosure. Paying on schedule beats letting it sit.</div>
+      </div>
     </div>
-    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4 14.9 4 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 5.3-8 10.8-8 10.8Z"/></svg></span><span>Short-term help nearby</span></div>
-      <div class="det">Rowan Helping Ministries (226 N. Long St., Salisbury) helps Rowan County residents with housing and utility costs in a crisis. The Salvation Army of Rowan County also has assistance programs.</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4 14.9 4 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 5.3-8 10.8-8 10.8Z"/></svg></span><span>Short-term help nearby</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Rowan Helping Ministries (226 N. Long St., Salisbury) helps with housing and utility costs in a crisis. The Salvation Army of Rowan County also has assistance programs.</div>
+      </div>
     </div>
     <button class="nhLink" data-go="hoa"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.6" y="5" width="12.8" height="15.6" rx="1.8"/><rect x="9.2" y="3.2" width="5.6" height="3.4" rx="1.2"/><path d="M8.8 11.4h6.4M8.8 14.8h6.4"/></svg></span><span class="nhLt"><span class="nhT">Homeowners Association <span class="paren">(HOA)</span></span></span><span class="nhChev">›</span></button>
       <button class="nhLink" data-go="warranty"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 5.6v5.2c0 4.6-2.9 7.9-7 9.8-4.1-1.9-7-5.2-7-9.8V5.6Z"/><path d="M9.2 11.6l2 2 3.6-3.9"/></svg></span><span class="nhLt"><span class="nhT">Home Warranty</span></span><span class="nhChev">›</span></button>
