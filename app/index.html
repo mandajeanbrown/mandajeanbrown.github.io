@@ -424,6 +424,69 @@
       </div>
       </div>
     </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M12 17.2v-4.6M9.9 14.7l2.1-2.1 2.1 2.1"/></svg></span><span>New Home Tax Increase Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">A new home is often taxed on the land alone, or on a partial value, the first year. When the county assesses the finished house, the tax bill goes up — and the escrow part of your mortgage payment goes up with it. See the increase before it lands.</div>
+      <div class="taxExclHead">Assessed value of the finished home</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="shockFull" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Assessed value of the finished home in dollars"></div>
+      <input class="taxRange" id="shockRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Assessed value of the finished home slider">
+      <div class="taxExclHead">First-year assessed value (land only, or partial)</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="shockFirst" type="number" inputmode="numeric" min="0" step="100" value="45000" aria-label="First-year assessed value in dollars"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Year one, at the first-year value</span></span><span class="tv" id="shockYearOne">$648 a year · $54 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">At the full value</span></span><span class="tv" id="shockFullTax">$5,620 a year · $468 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Increase, from the tax alone</b></span></span><span class="tv" id="shockIncrease">+$4,972 a year · +$414 a month</span></div>
+      </div>
+      <div class="fnote">At the combined rate of $1.44 per $100 (East Spencer $0.86 + Rowan County $0.58). Insurance changes move your payment too — this is the tax part only.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4H12z"/><path d="M14.6 3.9a8.4 8.4 0 0 1 5.5 5.5h-5.5z"/></svg></span><span>Special Assessment Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">When the HOA takes on a big project — pool work, paving, a roof — the cost is split across every lot. Enter the project cost to see your household's share.</div>
+      <div class="taxExclHead">Total project cost</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="saCost" type="number" inputmode="numeric" min="0" step="100" value="50000" aria-label="Total project cost in dollars"></div>
+      <div class="taxExclHead">Lots sharing the cost</div>
+      <div class="taxInRow"><input class="taxIn" id="saLots" type="number" inputmode="numeric" min="1" step="1" value="128" aria-label="Number of lots sharing the cost"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 12 months</span></span><span class="tv" id="sa12">$33 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 24 months</span></span><span class="tv" id="sa24">$16 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 36 months</span></span><span class="tv" id="sa36">$11 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Your share, paid at once</b></span></span><span class="tv" id="saOnce">$391</span></div>
+      </div>
+      <div class="fnote">Without interest or fees. If the HOA borrows the money, the monthly amounts will be higher.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7 8.5l3.8 3.6 2.8-2.4 3.9 3.8"/><path d="M17.8 10.4v3.1h-3.1"/></svg></span><span>Appeal Savings Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">If an appeal lowers your assessed value, the savings repeat every year the lower value stands. The appeal steps are in the card below, "Appeal your assessed value."</div>
+      <div class="taxExclHead">Your current assessed value</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="apNow" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Current assessed value in dollars"></div>
+      <input class="taxRange" id="apRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Current assessed value slider">
+      <div class="taxExclHead">The value you believe is correct</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="apNew" type="number" inputmode="numeric" min="0" step="100" value="350000" aria-label="Assessed value you believe is correct, in dollars"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Lower by</span></span><span class="tv" id="apBy">$40,300</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Saves</span></span><span class="tv" id="apSaves">$580 a year · $48 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Saves over 5 years</b></span></span><span class="tv" id="apSaves5">$2,902</span></div>
+      </div>
+      <div class="fnote">At the combined rate of $1.44 per $100 (East Spencer $0.86 + Rowan County $0.58).</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/></svg></span><span>HOA Dues Increase Projector</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Small yearly increases compound. Kerns Ridge dues are $900 a year, and the Declaration allows the cap to rise up to 10% a year without a member vote. See what dues become if they rise by the same percent every year.</div>
+      <div class="taxExclHead">Current dues, per year</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="duesNow" type="number" inputmode="numeric" min="0" step="10" value="900" aria-label="Current HOA dues per year in dollars"></div>
+      <div class="taxExclHead">Increase each year</div>
+      <div class="taxInRow"><input class="taxIn" id="duesPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10" aria-label="Annual dues increase in percent"><span class="taxDol">%</span></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Today</span></span><span class="tv" id="duesToday">$900 a year · $75 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">In 5 years</span></span><span class="tv" id="dues5">$1,449 a year · $121 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>In 10 years</b></span></span><span class="tv" id="dues10">$2,334 a year · $195 a month</span></div>
+      </div>
+      <div class="fnote">A projection, not a promise. The board can raise dues by less, and an amendment approved by the members can change the cap itself.</div>
+      </div>
+    </div>
     <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.8 8h6.4M8.8 11.5h6.4M8.8 15h4"/></svg></span><span>If your mortgage payment went up</span><span class="sectArrow">▸</span></div>
       <div class="togBody" style="display:none">
       <div class="det">A shortage means your taxes or insurance went up. Your servicer raises your payment to cover it, usually over 12 months.</div>
@@ -2585,6 +2648,94 @@ var QA_TOPICS = ["Fence","Shed","Pool","Paint color","Chickens","RV parking","Ch
   });
   modes.forEach(function(r){ r.addEventListener("change", function(){ calc(num.value); }); });
   calc(num.value);
+})();
+
+/* ---------- New Home Tax Increase Calculator (Homeowner Hub) ---------- */
+(function(){
+  var full = document.getElementById("shockFull"), rng = document.getElementById("shockRange"), first = document.getElementById("shockFirst");
+  if (!full || !first) return;
+  var y1 = document.getElementById("shockYearOne"), fu = document.getElementById("shockFullTax"), inc = document.getElementById("shockIncrease");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var f = parseFloat(full.value); if (isNaN(f) || f < 0) f = 0;
+    var a = parseFloat(first.value); if (isNaN(a) || a < 0) a = 0;
+    var t1 = a * 0.0144, t2 = f * 0.0144, d = t2 - t1;
+    y1.textContent = money(t1) + " a year · " + money(t1 / 12) + " a month";
+    fu.textContent = money(t2) + " a year · " + money(t2 / 12) + " a month";
+    inc.textContent = "+" + money(d) + " a year · +" + money(d / 12) + " a month";
+  }
+  full.addEventListener("input", function(){
+    calc();
+    var v = parseFloat(full.value);
+    if (v >= 20000 && v <= 500000) rng.value = v;
+  });
+  rng.addEventListener("input", function(){ full.value = rng.value; calc(); });
+  first.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- Special Assessment Calculator (Homeowner Hub) ---------- */
+(function(){
+  var cost = document.getElementById("saCost"), lots = document.getElementById("saLots");
+  if (!cost || !lots) return;
+  var once = document.getElementById("saOnce"), m12 = document.getElementById("sa12"), m24 = document.getElementById("sa24"), m36 = document.getElementById("sa36");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var c = parseFloat(cost.value); if (isNaN(c) || c < 0) c = 0;
+    var l = parseFloat(lots.value); if (isNaN(l) || l < 1) l = 1;
+    var s = c / l;
+    once.textContent = money(s);
+    m12.textContent = money(s / 12) + " a month";
+    m24.textContent = money(s / 24) + " a month";
+    m36.textContent = money(s / 36) + " a month";
+  }
+  cost.addEventListener("input", calc);
+  lots.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- Appeal Savings Calculator (Homeowner Hub) ---------- */
+(function(){
+  var now = document.getElementById("apNow"), rng = document.getElementById("apRange"), nw = document.getElementById("apNew");
+  if (!now || !nw) return;
+  var by = document.getElementById("apBy"), sv = document.getElementById("apSaves"), s5 = document.getElementById("apSaves5");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var a = parseFloat(now.value); if (isNaN(a) || a < 0) a = 0;
+    var b = parseFloat(nw.value); if (isNaN(b) || b < 0) b = 0;
+    var d = Math.max(a - b, 0), s = d * 0.0144;
+    by.textContent = money(d);
+    sv.textContent = money(s) + " a year · " + money(s / 12) + " a month";
+    s5.textContent = money(s * 5);
+  }
+  now.addEventListener("input", function(){
+    calc();
+    var v = parseFloat(now.value);
+    if (v >= 20000 && v <= 500000) rng.value = v;
+  });
+  rng.addEventListener("input", function(){ now.value = rng.value; calc(); });
+  nw.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- HOA Dues Increase Projector (Homeowner Hub) ---------- */
+(function(){
+  var now = document.getElementById("duesNow"), pct = document.getElementById("duesPct");
+  if (!now || !pct) return;
+  var today = document.getElementById("duesToday"), y5 = document.getElementById("dues5"), y10 = document.getElementById("dues10");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function line(n){ return money(n) + " a year · " + money(n / 12) + " a month"; }
+  function calc(){
+    var d = parseFloat(now.value); if (isNaN(d) || d < 0) d = 0;
+    var p = parseFloat(pct.value); if (isNaN(p) || p < 0) p = 0;
+    var r = 1 + p / 100;
+    today.textContent = line(d);
+    y5.textContent = line(d * Math.pow(r, 5));
+    y10.textContent = line(d * Math.pow(r, 10));
+  }
+  now.addEventListener("input", calc);
+  pct.addEventListener("input", calc);
+  calc();
 })();
 
 /* ---------- Escrow letter template copy (Homeowner Hub) ---------- */
