@@ -72,11 +72,11 @@
   .sect:first-of-type{margin-top:10px}
   .search{width:100%;font-size:16px;padding:14px 18px;border:1.5px solid #E2E6EC;border-radius:999px;margin:6px 0 4px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05)}
   .count{font-size:13px;color:#5A6B84;margin:6px 4px 10px}
-  #screen-newhere .togHead{display:flex;align-items:center;gap:10px}
+  #screen-newhere .togHead,#screen-escrow .togHead{display:flex;align-items:center;gap:10px;cursor:pointer}
   #screen-newhere .sectToggle{display:flex;align-items:center;gap:10px}
-  #screen-newhere .sectArrow{float:none;margin-left:auto}
-  #screen-newhere .nhIc{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
-  #screen-newhere .nhIc svg{width:17px;height:17px}
+  #screen-newhere .sectArrow,#screen-escrow .sectArrow{float:none;margin-left:auto}
+  #screen-newhere .nhIc,#screen-escrow .nhIc{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25)}
+  #screen-newhere .nhIc svg,#screen-escrow .nhIc svg{width:17px;height:17px}
   .heroCard{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);margin:0 0 10px}
   .heroImg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
   .heroBody{padding:11px 14px}
@@ -123,9 +123,35 @@
   #screen-newhere .pill{background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;border:none;box-shadow:0 2px 8px rgba(60,99,73,.28)}
   #screen-newhere .togHead .pill{padding:4px 11px;font-size:13px}
   #screen-newhere .togHead .t2{font-size:14px;font-weight:600;font-style:italic;color:#8A764E}
-  #screen-newhere .sect{margin:0 0 10px}
+  #screen-newhere .sect,#screen-escrow .sect{margin:0 0 10px}
   #screen-newhere .sectBody{margin:0 0 10px}
   #screen-newhere .banner{margin:0 0 12px}
+  #screen-escrow .taxInRow{display:flex;align-items:center;gap:6px;margin:10px 0 2px}
+  #screen-escrow .taxDol{font-size:19px;font-weight:800;color:#22301F}
+  #screen-escrow .taxIn{flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;font-size:17px;font-weight:700;border:1.5px solid #C9CFC2;border-radius:10px;background:#FBFBF8;color:#1c2430;font-family:inherit}
+  #screen-escrow .taxRange{width:100%;margin:8px 0 4px;accent-color:#3C6349;height:28px}
+  #screen-escrow .taxRows{margin-top:8px;border-top:1px solid #ECE9DC;padding-top:9px}
+  #screen-escrow .taxRow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#1c2430;padding:3px 0}
+  #screen-escrow .taxLab{flex:1 1 auto;min-width:0}
+  #screen-escrow .taxName{display:block;white-space:nowrap;line-height:1.25}
+  #screen-escrow .taxRate{display:block;white-space:nowrap;font-size:12.5px;color:#5A6B84;line-height:1.3;margin-top:1px}
+  #screen-escrow .taxRow .tv{flex:0 0 auto;font-weight:800;white-space:nowrap;text-align:right;line-height:1.25}
+  #screen-escrow .taxRow.tot{border-top:1px solid #ECE9DC;margin-top:6px;padding-top:9px;font-size:15px}
+  #screen-escrow .taxRow.tot .tv{color:#1E3D24;font-size:15px}
+  #screen-escrow .taxVet{display:flex;gap:10px;align-items:flex-start;margin:10px 0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #screen-escrow .taxVet input{width:21px;height:21px;flex:0 0 auto;margin:1px 0 0;accent-color:#3C6349}
+  #screen-escrow .taxVet span{font-size:14px;line-height:1.4;color:#1c2430}
+  #screen-escrow .taxExcl{margin-top:8px;border-top:1px solid #ECE9DC;padding-top:9px}
+  #screen-escrow .taxExclHead{font-size:14px;font-weight:700;color:#22301F;margin:12px 0 0}
+  #screen-escrow .escList{margin:6px 0 0;padding:0;list-style:none}
+  #screen-escrow .escList li{font-size:14px;color:#1c2430;line-height:1.45;padding:8px 0;border-top:1px solid #ECE9DC}
+  #screen-escrow .escList li:first-child{border-top:none}
+  #screen-escrow .escList b{color:#1E3D24}
+  #screen-escrow .tmplBox{margin-top:9px;background:#FBFBF8;border:1.5px solid #C9CFC2;border-radius:10px;padding:11px 12px;font-size:13.5px;line-height:1.55;color:#1c2430;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+  #screen-escrow .copyBtn{display:block;width:100%;margin-top:9px;padding:11px 14px;border:none;border-radius:12px;background:linear-gradient(180deg,#4F7D5C,#3C6349);color:#fff;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(60,99,73,.28)}
+  #screen-escrow .exclItem{padding:9px 0 2px;border-top:1px solid #ECE9DC;margin-top:9px}
+  #screen-escrow .exclT{font-size:15px;font-weight:700;color:#1E3D24;line-height:1.25}
+  #screen-escrow .exclD{font-size:14px;color:#1c2430;line-height:1.4;margin-top:3px}
   .card{background:#fff;border:none;border-radius:8px;padding:11px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px rgba(16,24,40,.06)}
   .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .lot{font-weight:800;font-size:16px;color:#12275f}
@@ -149,14 +175,14 @@
   .hsList{margin:2px 0 0;padding-left:19px}
   .hsList li{font-size:14px;line-height:1.45;color:#1c2430;margin:0 0 7px}
   .hsList li:last-child{margin-bottom:0}
-  .dirphoto{width:100%;max-height:280px;object-fit:cover;border-radius:16px;margin-top:10px}
+  .dirphoto{width:100%;height:280px;object-fit:contain;background:#F5EFE6;border-radius:16px;margin-top:10px;display:block}
   .photoWrap{position:relative;border-radius:16px;overflow:hidden;margin-top:10px}
   .photoWrap .dirphoto{margin-top:0;border-radius:0;display:block}
   .ribbon1{position:absolute;top:17px;left:-40px;transform:rotate(-45deg);background:linear-gradient(180deg,#EFC65C,#C9920E);color:#3A2A05;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 46px;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
   .photoWrap.winFrame{overflow:visible;background:linear-gradient(180deg,#EFC65C,#C9920E);padding:7px;border-radius:18px;box-shadow:0 4px 16px rgba(146,105,10,.35)}
   .photoWrap.winFrame .dirphoto{border-radius:12px}
   .winBanner{text-align:center;color:#3A2A05;font-size:14px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:8px 4px 2px}
-  .winphoto{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:10px;display:block}
+  .winphoto{width:100%;height:260px;object-fit:contain;background:#F5EFE6;border-radius:14px;margin-top:10px;display:block}
   .winTtl{display:flex;align-items:center;gap:10px}
   .wic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#F0E4C9,#DECFA8);color:#4E3B26;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(122,106,79,.25);display:inline-flex;align-items:center;justify-content:center}
   .wic svg{width:19px;height:19px}
@@ -362,6 +388,7 @@
       <div class="taskRow"><div class="taskMain"><div class="taskT">Kerns Ridge Salisbury</div><div class="taskD">A private group where neighbors connect. You can also follow it in the Forum app, which gathers all your Facebook groups in one place.</div></div></div>
       <div class="chips"><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.facebook.ember&hl=en_US">▶️ Google Play app</a><a class="chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/forum-a-facebook-app/id6758308862">🍎 App Store app</a></div>
       </div></div>
+    <button class="nhLink" data-go="escrow"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.8 8h6.4M8.8 11.5h6.4M8.8 15h4"/></svg></span><span class="nhLt"><span class="nhT">Escrow, Taxes &amp; Your Mortgage</span></span><span class="sectArrow">▸</span></button>
     <button class="nhLink" data-go="hoa"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.6" y="5" width="12.8" height="15.6" rx="1.8"/><rect x="9.2" y="3.2" width="5.6" height="3.4" rx="1.2"/><path d="M8.8 11.4h6.4M8.8 14.8h6.4"/></svg></span><span class="nhLt"><span class="nhT">Homeowners Association <span class="paren">(HOA)</span></span></span><span class="nhChev">›</span></button>
       <button class="nhLink" data-go="warranty"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 5.6v5.2c0 4.6-2.9 7.9-7 9.8-4.1-1.9-7-5.2-7-9.8V5.6Z"/><path d="M9.2 11.6l2 2 3.6-3.9"/></svg></span><span class="nhLt"><span class="nhT">Home Warranty</span></span><span class="nhChev">›</span></button>
       <div class="sect sectToggle bigToggle"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Local Numbers &amp; Info<span class="sectArrow">▸</span></div>
@@ -373,10 +400,181 @@
     
   </div>
 
+  <!-- ESCROW & TAXES -->
+  <div class="screen" id="screen-escrow">
+    <button class="back" data-go="newhere" type="button">Homeowner Hub</button>
+    <div class="sect">Escrow, Tax Assessment &amp; Your Mortgage</div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4M8.8 12h.01M12 12h.01M15.2 12h.01M8.8 15.4h.01M12 15.4h.01M15.2 15.4h.01M8.8 18.8h.01M12 18.8h.01M15.2 18.8h.01"/></svg></span><span>Tax Assessment Calculator</span><span class="sectArrow">▾</span></div>
+      <div class="togBody">
+      <div class="det">See what a home's property taxes come to at the current rates. Enter the home's assessed value — it's on the Rowan County tax bill.</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="taxVal" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Assessed value in dollars"></div>
+      <input class="taxRange" id="taxRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Assessed value slider">
+      <div class="taxExclHead">Property tax exclusion <span style="color:#5A6B84;font-weight:400">(only one can apply to a home)</span></div>
+      <label class="taxVet"><input type="radio" name="taxExclMode" id="taxExclNone" value="none" checked><span>None</span></label>
+      <label class="taxVet"><input type="radio" name="taxExclMode" id="taxVetChk" value="vet"><span>NC disabled veteran exclusion — $45,000 off the assessed value</span></label>
+      <label class="taxVet"><input type="radio" name="taxExclMode" id="taxEldChk" value="eld"><span>Elderly or Disabled Homestead Exclusion — the greater of $25,000 or 50% of the assessed value (age 65+ or totally and permanently disabled, income limit applies)</span></label>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Town of East Spencer</span><span class="taxRate">$0.86 per $100</span></span><span class="tv" id="taxTown">$3,357 a year</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Rowan County</span><span class="taxRate">$0.58 per $100</span></span><span class="tv" id="taxCounty">$2,264 a year</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Combined</b></span><span class="taxRate">$1.44 per $100</span></span><span class="tv" id="taxTotal">$5,620 a year · $468 a month</span></div>
+      </div>
+      <div class="taxExcl" id="taxExcl" style="display:none">
+        <div class="taxRow"><span>Taxable value after exclusion</span><span class="tv" id="taxTaxable">$345,300</span></div>
+        <div class="taxRow"><span>Saves</span><span class="tv" id="taxSaves">$648 a year</span></div>
+      </div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M12 17.2v-4.6M9.9 14.7l2.1-2.1 2.1 2.1"/></svg></span><span>New Home Tax Increase Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">A new home is often taxed on the land alone, or on a partial value, the first year. When the county assesses the finished house, the tax bill goes up — and the escrow part of your mortgage payment goes up with it. See the increase before it lands.</div>
+      <div class="taxExclHead">Assessed value of the finished home</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="shockFull" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Assessed value of the finished home in dollars"></div>
+      <input class="taxRange" id="shockRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Assessed value of the finished home slider">
+      <div class="taxExclHead">First-year assessed value (land only, or partial)</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="shockFirst" type="number" inputmode="numeric" min="0" step="100" value="45000" aria-label="First-year assessed value in dollars"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Year one, at the first-year value</span></span><span class="tv" id="shockYearOne">$648 a year · $54 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">At the full value</span></span><span class="tv" id="shockFullTax">$5,620 a year · $468 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Increase, from the tax alone</b></span></span><span class="tv" id="shockIncrease">+$4,972 a year · +$414 a month</span></div>
+      </div>
+      <div class="fnote">At the combined rate of $1.44 per $100 (East Spencer $0.86 + Rowan County $0.58). Insurance changes move your payment too — this is the tax part only.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4H12z"/><path d="M14.6 3.9a8.4 8.4 0 0 1 5.5 5.5h-5.5z"/></svg></span><span>Special Assessment Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">When the HOA takes on a big project — pool work, paving, a roof — the cost is split across every lot. Enter the project cost to see your household's share.</div>
+      <div class="taxExclHead">Total project cost</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="saCost" type="number" inputmode="numeric" min="0" step="100" value="50000" aria-label="Total project cost in dollars"></div>
+      <div class="taxExclHead">Lots sharing the cost</div>
+      <div class="taxInRow"><input class="taxIn" id="saLots" type="number" inputmode="numeric" min="1" step="1" value="128" aria-label="Number of lots sharing the cost"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 12 months</span></span><span class="tv" id="sa12">$33 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 24 months</span></span><span class="tv" id="sa24">$16 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Spread over 36 months</span></span><span class="tv" id="sa36">$11 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Your share, paid at once</b></span></span><span class="tv" id="saOnce">$391</span></div>
+      </div>
+      <div class="fnote">Without interest or fees. If the HOA borrows the money, the monthly amounts will be higher.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7 8.5l3.8 3.6 2.8-2.4 3.9 3.8"/><path d="M17.8 10.4v3.1h-3.1"/></svg></span><span>Appeal Savings Calculator</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">If an appeal lowers your assessed value, the savings repeat every year the lower value stands. The appeal steps are in the card below, "Appeal your assessed value."</div>
+      <div class="taxExclHead">Your current assessed value</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="apNow" type="number" inputmode="numeric" min="0" step="100" value="390300" aria-label="Current assessed value in dollars"></div>
+      <input class="taxRange" id="apRange" type="range" min="20000" max="500000" step="100" value="390300" aria-label="Current assessed value slider">
+      <div class="taxExclHead">The value you believe is correct</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="apNew" type="number" inputmode="numeric" min="0" step="100" value="350000" aria-label="Assessed value you believe is correct, in dollars"></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Lower by</span></span><span class="tv" id="apBy">$40,300</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Saves</span></span><span class="tv" id="apSaves">$580 a year · $48 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>Saves over 5 years</b></span></span><span class="tv" id="apSaves5">$2,902</span></div>
+      </div>
+      <div class="fnote">At the combined rate of $1.44 per $100 (East Spencer $0.86 + Rowan County $0.58).</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/></svg></span><span>HOA Dues Increase Projector</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Small yearly increases compound. Kerns Ridge dues are $900 a year, and the Declaration allows the cap to rise up to 10% a year without a member vote. See what dues become if they rise by the same percent every year.</div>
+      <div class="taxExclHead">Current dues, per year</div>
+      <div class="taxInRow"><span class="taxDol">$</span><input class="taxIn" id="duesNow" type="number" inputmode="numeric" min="0" step="10" value="900" aria-label="Current HOA dues per year in dollars"></div>
+      <div class="taxExclHead">Increase each year</div>
+      <div class="taxInRow"><input class="taxIn" id="duesPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10" aria-label="Annual dues increase in percent"><span class="taxDol">%</span></div>
+      <div class="taxRows">
+        <div class="taxRow"><span class="taxLab"><span class="taxName">Today</span></span><span class="tv" id="duesToday">$900 a year · $75 a month</span></div>
+        <div class="taxRow"><span class="taxLab"><span class="taxName">In 5 years</span></span><span class="tv" id="dues5">$1,449 a year · $121 a month</span></div>
+        <div class="taxRow tot"><span class="taxLab"><span class="taxName"><b>In 10 years</b></span></span><span class="tv" id="dues10">$2,334 a year · $195 a month</span></div>
+      </div>
+      <div class="fnote">A projection, not a promise. The board can raise dues by less, and an amendment approved by the members can change the cap itself.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.8 8h6.4M8.8 11.5h6.4M8.8 15h4"/></svg></span><span>If your mortgage payment went up</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">A shortage means your taxes or insurance went up. Your servicer raises your payment to cover it, usually over 12 months.</div>
+      <ul class="escList">
+        <li><b>Spread it out longer.</b> Ask your servicer for 24–36 months instead of 12 — letter template below.</li>
+        <li><b>Pay it in one lump sum.</b> This keeps your monthly payment lower.</li>
+        <li><b>Check for errors.</b> Wrong tax amounts and double-billed insurance show up — look your escrow analysis over.</li>
+        <li><b>Shop your insurance.</b> If insurance caused the increase, a cheaper policy lowers the next escrow payment.</li>
+      </ul>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.2 7.2 12 13l7.8-5.8"/></svg></span><span>Template - Extension Request</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Copy this letter, fill in the [brackets], and send it to your mortgage servicer — by mail or through their website.</div>
+      <div class="tmplBox" id="escTemplate">Subject: Request to spread escrow shortage over [24/36] months — Loan #[loan number]
+
+Dear [mortgage servicer name],
+
+I am writing about my mortgage loan, number [loan number], for the property at [property address]. I received my escrow analysis dated [date]. It shows an escrow shortage of $[amount], and my monthly payment is scheduled to increase from $[old payment] to $[new payment] beginning [date]. I am asking to spread the escrow shortage over [24/36] months instead of 12 months. The standard 12-month spread raises my payment by $[increase amount] a month, which is a hardship for my household. A longer spread keeps my account current while I adjust to the higher taxes and insurance. Please let me know if you can approve this, and send an updated escrow analysis showing the new payment amount.
+
+Thank you,
+[full name]
+[phone number]
+[email address]</div>
+      <button class="copyBtn" id="escCopyBtn" type="button">Copy the letter template</button>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="15" rx="2"/><path d="M3.8 9.8h16.4M8 3.4v4M16 3.4v4M7.6 14h3.4M13 14h3.4M7.6 17.2h3.4"/></svg></span><span>2027 Property Tax Relief</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Rowan County's relief numbers for 2027:</div>
+      <div class="exclItem">
+        <div class="exclT">Elderly or Disabled Exclusion</div>
+        <div class="exclD">2027 income limit: $39,900.</div>
+      </div>
+      <div class="exclItem">
+        <div class="exclT">Circuit Breaker Deferment</div>
+        <div class="exclD">Applications are due by June 1.</div>
+      </div>
+      <a class="claimBtn" href="https://www.rowancountync.gov/482/Exemptions" target="_blank" rel="noopener" style="margin-top:8px">Rowan County — Exemptions page</a>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-6.8 6.8M8.9 8.9h.01M15.1 15.1h.01"/></svg></span><span>Property Tax Exclusions</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Two North Carolina exclusions lower your home's taxable value. Only one applies per home. You apply once — no yearly renewal unless something changes.</div>
+      <div class="exclItem">
+        <div class="exclT">Disabled Veteran Exclusion</div>
+        <div class="exclD">The first $45,000 of assessed value is not taxed. For veterans with a total, permanent service-connected disability, and unmarried surviving spouses. No income limit.</div>
+        <div class="exclD"><b>How to apply:</b> Get Form NCDVA-9 certified at a veterans service office (bring your VA benefits letter), then file it with Form AV-9 at the Rowan County Tax Administration office by June 1.</div>
+      </div>
+      <div class="exclItem">
+        <div class="exclT">Elderly or Disabled Homestead Exclusion</div>
+        <div class="exclD">The greater of $25,000 or 50% of assessed value is not taxed. For owners 65+, or totally and permanently disabled. 2027 income limit (all owners): $39,900.</div>
+        <div class="exclD"><b>How to apply:</b> File Form AV-9 with the Rowan County Tax Administration office by June 1. Disability applicants also need Form AV-9A (Certification of Disability).</div>
+      </div>
+      <div class="fnote">Apply during the January listing period, by June 1. Forms are at the county tax office and on the NC Department of Revenue website.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21.5v-17"/><path d="M5.5 4.8c4-2.1 6.5 1.9 13 .3v9.2c-6.5 1.6-9-2.4-13-.3"/></svg></span><span>Appeal your assessed value</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Think your value is too high? You can appeal. Start with an informal review (Rowan County Tax Administration), then a formal appeal to the Board of Equalization and Review. Deadlines vary by tax year — check the county tax page. Bring evidence: sales of similar homes, an appraisal, or errors in your property record.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg></span><span>Circuit Breaker tax deferral</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">If your income is over the exclusion limit but under $58,200 (2026), the Circuit Breaker caps your property taxes at 4% of income — 5% if your income is $38,800 to $58,200. The rest is deferred, not forgiven: it becomes a lien, due with interest when the home is sold or transferred, or after the owner's death. Unlike the exclusions, apply every year — Form AV-9, county tax office, by June 1.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.6"/><path d="M6.2 6.2l3.4 3.4M14.4 14.4l3.4 3.4M17.8 6.2l-3.4 3.4M9.6 14.4l-3.4 3.4"/></svg></span><span>If you can't make the new payment</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Call your servicer early and ask about loss mitigation — forbearance (a temporary pause or smaller payments) or a loan modification. Free help: HUD-approved counselors, 800-569-4287 or hud.gov. Never pay a company that promises to fix your mortgage.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="15" rx="2"/><path d="M3.8 9.8h16.4M8 3.4v4M16 3.4v4M7.6 14h3.4M13 14h3.4M7.6 17.2h3.4"/></svg></span><span>Behind on the property tax itself?</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Ask the Rowan County Tax Collector about a payment plan before the bill goes to foreclosure. Paying on schedule beats letting it sit.</div>
+      </div>
+    </div>
+    <div class="card"><div class="ttl togHead"><span class="nhIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4 14.9 4 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 5.3-8 10.8-8 10.8Z"/></svg></span><span>Short-term help nearby</span><span class="sectArrow">▸</span></div>
+      <div class="togBody" style="display:none">
+      <div class="det">Rowan Helping Ministries (226 N. Long St., Salisbury) helps with housing and utility costs in a crisis. The Salvation Army of Rowan County also has assistance programs.</div>
+      </div>
+    </div>
+  </div>
+
   <!-- DIRECTORY -->
   <div class="screen" id="screen-directory">
     
-    <div class="card" style="padding:10px"><div class="legend"><span class="lgi"><span class="sw" style="background:#FFC327"></span>App user</span><span class="lgi"><span class="sw" style="background:#2563EB"></span>Sold</span><span class="lgi"><span class="sw" style="background:#8A94A6"></span>For sale</span><span class="lgi"><span class="sw" style="background:#12275F"></span>Pool House</span><span class="lgi" id="lgSeason" style="display:none"></span></div><div id="dirMap"><div class="msg">Loading...</div></div>
+    <div class="card" style="padding:10px"><div class="legend"><span class="lgi"><span class="sw" style="background:#FFC327"></span>App user</span><span class="lgi"><span class="sw" style="background:#2563EB"></span>Sold</span><span class="lgi"><span class="sw" style="background:#8A94A6"></span>For sale</span><span class="lgi"><span class="sw" style="background:#12275F"></span>Common area (HOA)</span><span class="lgi" id="lgSeason" style="display:none"></span></div><div id="dirMap"><div class="msg">Loading...</div></div>
     <div class="fnote" style="margin-top:9px">Lot lines, sizes, and sale status come from Rowan County records and are approximate. Tap a lot to see its size, frontage, and lot lines. Zoom in to see lot numbers, and in close for the length of each lot line.</div><button id="tourToggle" type="button" class="claimBtn" style="display:none;margin-top:10px">🎄 Show the Holiday Lights Tour</button></div>
     <input class="search" id="dirSearch" type="search" placeholder="Search name, address, or lot #" autocomplete="off">
     <div class="count" id="dirCount"></div>
@@ -1148,8 +1346,11 @@ function parcelStyle(f){
 function showParcel(f){
   var p = f.properties;
   if (p.common) {
-    document.getElementById("lotPopBody").innerHTML =
-      '<div class="top"><span class="lot">Pool House</span></div><div class="det">Common area</div>';
+    var ch = '<div class="top"><span class="lot">' + esc(p.label || "Common area") + '</span></div>' +
+      '<div class="det">Common area — Kerns Ridge HOA</div>';
+    if (p.ac) ch += '<div class="facts"><div class="frow">Size: <b>' + p.ac + ' acres</b></div>' +
+      (p.parcel ? '<div class="frow">Rowan County parcel <b>' + esc(p.parcel) + '</b></div>' : '') + '</div>';
+    document.getElementById("lotPopBody").innerHTML = ch;
     document.getElementById("lotPop").style.display = "block";
     return;
   }
@@ -1199,7 +1400,7 @@ function buildPlotMap(){
     return;
   }
   if (typeof L === "undefined") { buildMap(); return; }
-  fetch("kr-parcels.geojson?v=20261119c").then(function(r){ return r.json(); }).then(function(data){
+  fetch("kr-parcels.geojson?v=20261217c").then(function(r){ return r.json(); }).then(function(data){
     krFeatures = data.features;
     data.features.forEach(function(f){ if (f.properties.lot) krFacts[f.properties.lot] = f.properties; });
     if (dirData && dirData.length) renderDir();
@@ -1469,7 +1670,7 @@ function storeChips(who, playCell, iosCell){
 
 /* ---------- New Here ---------- */
 var loadNewHere = once(function(){
-  document.querySelectorAll("#screen-newhere .sectToggle").forEach(function(h){
+  document.querySelectorAll("#screen-newhere .sectToggle, #screen-escrow .sectToggle").forEach(function(h){
     h.addEventListener("click", function(){
       var body = h.nextElementSibling;
       var closed = body.style.display === "none";
@@ -1477,7 +1678,7 @@ var loadNewHere = once(function(){
       h.querySelector(".sectArrow").textContent = closed ? "▾" : "▸";
     });
   });
-  document.querySelectorAll("#screen-newhere .togHead").forEach(function(h){
+  document.querySelectorAll("#screen-newhere .togHead, #screen-escrow .togHead").forEach(function(h){
     h.addEventListener("click", function(){
       var body = h.nextElementSibling;
       var closed = body.style.display === "none";
@@ -2190,7 +2391,7 @@ var loadLightsTour = once(function(){
   }).catch(function(){ errBox(document.getElementById("tourList"), "the lights tour"); });
 });
 
-var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgweek: loadHgWeek, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgpath: loadPathPlanner,
+var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, escrow: loadNewHere, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgweek: loadHgWeek, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgpath: loadPathPlanner,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
                 updates: function(){ loadUpdates(); loadWinners(); }, lightstour: loadLightsTour };
@@ -2414,6 +2615,163 @@ var QA_TOPICS = ["Fence","Shed","Pool","Paint color","Chickens","RV parking","Ch
   }
   document.getElementById("qaBtn").addEventListener("click", function(){ qaAsk(); });
   input.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); qaAsk(); } });
+})();
+
+/* ---------- Tax Assessment Calculator (Homeowner Hub) ---------- */
+(function(){
+  var num = document.getElementById("taxVal"), rng = document.getElementById("taxRange");
+  if (!num || !rng) return;
+  var town = document.getElementById("taxTown"), county = document.getElementById("taxCounty"), total = document.getElementById("taxTotal");
+  var excl = document.getElementById("taxExcl"),
+      taxableEl = document.getElementById("taxTaxable"), savesEl = document.getElementById("taxSaves");
+  var modes = document.querySelectorAll('input[name="taxExclMode"]');
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function mode(){
+    for (var i = 0; i < modes.length; i++){ if (modes[i].checked) return modes[i].value; }
+    return "none";
+  }
+  function calc(v){
+    v = parseFloat(v);
+    if (isNaN(v) || v < 0) v = 0;
+    var m = mode(), ex = 0;
+    if (m === "vet") ex = 45000;
+    else if (m === "eld") ex = Math.max(25000, v * 0.5);
+    var tv = Math.max(v - ex, 0);
+    var t = tv * 0.0086, c = tv * 0.0058, tot = t + c;
+    town.textContent = money(t) + " a year";
+    county.textContent = money(c) + " a year";
+    total.textContent = money(tot) + " a year · " + money(tot / 12) + " a month";
+    if (excl && taxableEl && savesEl){
+      if (m !== "none"){
+        excl.style.display = "";
+        taxableEl.textContent = money(tv);
+        savesEl.textContent = money(v * 0.0144 - tot) + " a year";
+      } else {
+        excl.style.display = "none";
+      }
+    }
+    return v;
+  }
+  num.addEventListener("input", function(){
+    var v = calc(num.value);
+    if (v >= 20000 && v <= 500000) rng.value = v;
+  });
+  rng.addEventListener("input", function(){
+    num.value = rng.value;
+    calc(rng.value);
+  });
+  modes.forEach(function(r){ r.addEventListener("change", function(){ calc(num.value); }); });
+  calc(num.value);
+})();
+
+/* ---------- New Home Tax Increase Calculator (Homeowner Hub) ---------- */
+(function(){
+  var full = document.getElementById("shockFull"), rng = document.getElementById("shockRange"), first = document.getElementById("shockFirst");
+  if (!full || !first) return;
+  var y1 = document.getElementById("shockYearOne"), fu = document.getElementById("shockFullTax"), inc = document.getElementById("shockIncrease");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var f = parseFloat(full.value); if (isNaN(f) || f < 0) f = 0;
+    var a = parseFloat(first.value); if (isNaN(a) || a < 0) a = 0;
+    var t1 = a * 0.0144, t2 = f * 0.0144, d = t2 - t1;
+    y1.textContent = money(t1) + " a year · " + money(t1 / 12) + " a month";
+    fu.textContent = money(t2) + " a year · " + money(t2 / 12) + " a month";
+    inc.textContent = "+" + money(d) + " a year · +" + money(d / 12) + " a month";
+  }
+  full.addEventListener("input", function(){
+    calc();
+    var v = parseFloat(full.value);
+    if (v >= 20000 && v <= 500000) rng.value = v;
+  });
+  rng.addEventListener("input", function(){ full.value = rng.value; calc(); });
+  first.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- Special Assessment Calculator (Homeowner Hub) ---------- */
+(function(){
+  var cost = document.getElementById("saCost"), lots = document.getElementById("saLots");
+  if (!cost || !lots) return;
+  var once = document.getElementById("saOnce"), m12 = document.getElementById("sa12"), m24 = document.getElementById("sa24"), m36 = document.getElementById("sa36");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var c = parseFloat(cost.value); if (isNaN(c) || c < 0) c = 0;
+    var l = parseFloat(lots.value); if (isNaN(l) || l < 1) l = 1;
+    var s = c / l;
+    once.textContent = money(s);
+    m12.textContent = money(s / 12) + " a month";
+    m24.textContent = money(s / 24) + " a month";
+    m36.textContent = money(s / 36) + " a month";
+  }
+  cost.addEventListener("input", calc);
+  lots.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- Appeal Savings Calculator (Homeowner Hub) ---------- */
+(function(){
+  var now = document.getElementById("apNow"), rng = document.getElementById("apRange"), nw = document.getElementById("apNew");
+  if (!now || !nw) return;
+  var by = document.getElementById("apBy"), sv = document.getElementById("apSaves"), s5 = document.getElementById("apSaves5");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function calc(){
+    var a = parseFloat(now.value); if (isNaN(a) || a < 0) a = 0;
+    var b = parseFloat(nw.value); if (isNaN(b) || b < 0) b = 0;
+    var d = Math.max(a - b, 0), s = d * 0.0144;
+    by.textContent = money(d);
+    sv.textContent = money(s) + " a year · " + money(s / 12) + " a month";
+    s5.textContent = money(s * 5);
+  }
+  now.addEventListener("input", function(){
+    calc();
+    var v = parseFloat(now.value);
+    if (v >= 20000 && v <= 500000) rng.value = v;
+  });
+  rng.addEventListener("input", function(){ now.value = rng.value; calc(); });
+  nw.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- HOA Dues Increase Projector (Homeowner Hub) ---------- */
+(function(){
+  var now = document.getElementById("duesNow"), pct = document.getElementById("duesPct");
+  if (!now || !pct) return;
+  var today = document.getElementById("duesToday"), y5 = document.getElementById("dues5"), y10 = document.getElementById("dues10");
+  function money(n){ return "$" + fmtNum(Math.round(n)); }
+  function line(n){ return money(n) + " a year · " + money(n / 12) + " a month"; }
+  function calc(){
+    var d = parseFloat(now.value); if (isNaN(d) || d < 0) d = 0;
+    var p = parseFloat(pct.value); if (isNaN(p) || p < 0) p = 0;
+    var r = 1 + p / 100;
+    today.textContent = line(d);
+    y5.textContent = line(d * Math.pow(r, 5));
+    y10.textContent = line(d * Math.pow(r, 10));
+  }
+  now.addEventListener("input", calc);
+  pct.addEventListener("input", calc);
+  calc();
+})();
+
+/* ---------- Escrow letter template copy (Homeowner Hub) ---------- */
+(function(){
+  var btn = document.getElementById("escCopyBtn"), box = document.getElementById("escTemplate");
+  if (!btn || !box) return;
+  function done(){
+    btn.textContent = "Copied ✓";
+    setTimeout(function(){ btn.textContent = "Copy the letter template"; }, 2200);
+  }
+  function fallback(){
+    var r = document.createRange(); r.selectNodeContents(box);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { if (document.execCommand("copy")) done(); } catch(e){}
+    s.removeAllRanges();
+  }
+  btn.addEventListener("click", function(){
+    var text = box.innerText || box.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
 })();
 
 </script>
