@@ -575,21 +575,13 @@ Thank you,
   <div class="screen" id="screen-directory">
     
     <div class="card" style="padding:10px"><div class="legend"><span class="lgi"><span class="sw" style="background:#FFC327"></span>App user</span><span class="lgi"><span class="sw" style="background:#2563EB"></span>Sold</span><span class="lgi"><span class="sw" style="background:#8A94A6"></span>For sale</span><span class="lgi"><span class="sw" style="background:#12275F"></span>Common area (HOA)</span><span class="lgi" id="lgSeason" style="display:none"></span></div><div id="dirMap"><div class="msg">Loading...</div></div>
-    <div class="fnote" style="margin-top:9px">Lot lines, sizes, and sale status come from Rowan County records and are approximate. Tap a lot to see its size, frontage, and lot lines. Zoom in to see lot numbers, and in close for the length of each lot line.</div><button id="tourToggle" type="button" class="claimBtn" style="display:none;margin-top:10px">🎄 Show the Holiday Lights Tour</button></div>
+    <div class="fnote" style="margin-top:9px">Lot lines, sizes, and sale status come from Rowan County records and are approximate. Tap a lot to see its size, frontage, and lot lines. Zoom in to see lot numbers, and in close for the length of each lot line.</div></div>
     <input class="search" id="dirSearch" type="search" placeholder="Search name, address, or lot #" autocomplete="off">
     <div class="count" id="dirCount"></div>
     <div id="dirList"><div class="msg">Loading the directory...</div></div>
     <div class="foot"><a class="postbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdTS-APqVVS1x9pG40aHUtsd4iQLNqSa2zch8W3WQ4shFq9Zg/viewform" target="_blank" rel="noopener">Claim your lot</a></div>
   </div>
 
-  <!-- HOLIDAY LIGHTS TOUR -->
-  <div class="screen" id="screen-lightstour">
-    <div class="sect">Holiday Lights Tour</div>
-    <div class="card"><div class="det">Every Kerns Ridge house with its Christmas lights up, in one drive-by list. The stops are numbered in lot order — follow them on the map, enjoy the lights, then vote for your favorite in the Best Lights competition.</div>
-    <div class="det">A house joins the tour when its Christmas lights are marked in the Lot Directory.</div></div>
-    <div id="tourList"><div class="msg">Loading the tour...</div></div>
-    <div id="tourActions"></div>
-  </div>
 
   <!-- EVENTS -->
   <div class="screen" id="screen-events">
@@ -619,7 +611,6 @@ Thank you,
     <img class="banner" src="https://drive.google.com/thumbnail?id=1v6ql2_VM75IOkrtMsA8jB81WCoLPArB9&sz=w1100" alt="Champions">
     <div id="winList"><div class="msg">Loading...</div></div>
     <img class="banner" src="https://drive.google.com/thumbnail?id=1zmAXuDusMTyhpdktouM2tCCCOdz3oiFC&sz=w1100" alt="Community Competitions">
-    <button class="hsLink" data-go="lightstour"><span class="hsIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5.5 6h-3L19 15H5L9.5 9h-3L12 3Z"/><path d="M12 15v3"/><path d="M8.5 21h7"/></svg></span><span class="hsT">Holiday Lights Tour</span><span class="hsChev">›</span></button>
   </div>
 
   <!-- FOR SALE / LEND & BORROW / HELP WANTED (one page) -->
@@ -2394,7 +2385,7 @@ var loadLightsTour = once(function(){
 var LOADERS = { directory: loadDirectory, events: loadEvents, newhere: function(){ loadNewHere(); loadEmergency(); }, escrow: loadNewHere, market: function(){ loadForSale(); loadHelpWanted(); }, lostfound: loadLostFoundAll, hgweek: loadHgWeek, hgacts: loadHgActs, hgmovies: loadHgMovies, hgconcerts: loadHgConcerts, hgpath: loadPathPlanner,
                 schools: loadSchools, services: loadServices, homeschool: loadHomeschool,
                 hoa: loadFaq,
-                updates: function(){ loadUpdates(); loadWinners(); }, lightstour: loadLightsTour };
+                updates: function(){ loadUpdates(); loadWinners(); } };
 
 // ---------- HOME WARRANTY CHECKLIST (check marks saved on this phone) ----------
 (function(){
